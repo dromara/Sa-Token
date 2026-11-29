@@ -534,6 +534,41 @@
     });
   }
 
+  /** 文章阅读量：成功后才插入眼睛和数字，失败只打控制台 */
+  function initBlogPv() {
+    if (!document.body.classList.contains('blog-article-page')) return;
+    var meta = document.querySelector('#main .markdown-section > .blog-article-meta');
+    if (!meta || typeof $ === 'undefined') return;
+    var path = location.pathname;
+    if (!/^\/blog\/[a-z0-9-]+\/[a-z0-9-]+\.html$/.test(path)) return;
+    var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    var api = local ? 'http://127.0.0.1:9099' : 'https://sa-max.cn/sst-server';
+
+    $.ajax({
+      url: api + '/BlogPv/saToken',
+      type: 'POST',
+      data: { path: path },
+      dataType: 'json',
+      success: function (res) {
+        if (!res || res.code !== 200 || !res.data) {
+          console.log('博客阅读量加载失败', res);
+          return;
+        }
+        var span = document.createElement('span');
+        span.className = 'blog-article-pv';
+        span.innerHTML =
+          '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+          '<path stroke="currentColor" d="M7.90078 2.80078C4.49278 2.80078 1.74745 6.11672 0.800781 7.77469C1.74745 9.58339 4.49278 13.2008 7.90078 13.2008C11.3088 13.2008 14.0541 9.58339 15.0008 7.77469C14.0541 6.11672 11.3088 2.80078 7.90078 2.80078Z"/>' +
+          '<circle stroke="currentColor" cx="7.89922" cy="8.00078" r="2.2"/>' +
+          '</svg>' + Number(res.data.pv).toLocaleString('en-US');
+        meta.appendChild(span);
+      },
+      error: function (xhr) {
+        console.log('博客阅读量加载失败', xhr);
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initSidebarDrawer();
     renderBlogSidebar();
@@ -550,6 +585,7 @@
     initImageZoom();
     initContentLinks();
     initAdClose();
+    initBlogPv();
     if (typeof initSaTranslate === 'function') initSaTranslate();
   });
 })();

@@ -610,6 +610,9 @@ body.blog-page.blog-sidebar-open {
 }
 
 .blog-article-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
 	color: #888;
 	font-size: 14px;
 	margin-bottom: 24px;
@@ -617,6 +620,25 @@ body.blog-page.blog-sidebar-open {
 
 .blog-article-meta span + span::before {
 	content: ' · ';
+}
+
+.blog-article-pv {
+	display: inline-flex;
+	align-items: center;
+	margin-left: 16px;
+	line-height: 22px;
+}
+
+.blog-article-meta span.blog-article-pv::before {
+	content: none;
+}
+
+.blog-article-pv svg {
+	display: block;
+	width: 16px;
+	height: 16px;
+	margin-right: 5px;
+	flex: none;
 }
 
 .blog-article-toc {
