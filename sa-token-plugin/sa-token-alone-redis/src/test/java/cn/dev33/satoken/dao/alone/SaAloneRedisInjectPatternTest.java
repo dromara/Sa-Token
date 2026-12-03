@@ -23,6 +23,7 @@ import cn.dev33.satoken.test.redis.JedisMockRedisSupport;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
+import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
 import org.springframework.mock.env.MockEnvironment;
 
 import java.io.IOException;
@@ -194,6 +195,47 @@ public class SaAloneRedisInjectPatternTest {
 	@Test
 	void getSaAloneRedisConfig_shouldReturnNewProperties() {
 		Assertions.assertNotNull(new SaAloneRedisInject().getSaAloneRedisConfig());
+	}
+
+	/** 配了 sa-token.alone-redis.ssl.enabled=true 时，独立 Redis 的 Lettuce 客户端应该开启 SSL */
+	@Test
+	void setEnvironment_shouldUseSslWhenSslEnabled() throws IOException {
+		RedisServer server = JedisMockRedisSupport.startServer();
+		try {
+			SaTokenDaoForRedisTemplateUseJdkSerializer dao = new SaTokenDaoForRedisTemplateUseJdkSerializer();
+			SaAloneRedisInject inject = new SaAloneRedisInject();
+			inject.saTokenDao = dao;
+			MockEnvironment env = baseEnv();
+			env.setProperty("sa-token.alone-redis.port", String.valueOf(server.getBindPort()));
+			env.setProperty("sa-token.alone-redis.ssl.enabled", "true");
+			inject.setEnvironment(env);
+
+			Assertions.assertTrue(dao.isInit);
+			LettuceConnectionFactory factory = (LettuceConnectionFactory) dao.stringRedisTemplate.getConnectionFactory();
+			Assertions.assertTrue(factory.isUseSsl());
+		} finally {
+			JedisMockRedisSupport.stopServer(server);
+		}
+	}
+
+	/** 没配 ssl 时应该保持原有明文连接 */
+	@Test
+	void setEnvironment_shouldNotUseSslByDefault() throws IOException {
+		RedisServer server = JedisMockRedisSupport.startServer();
+		try {
+			SaTokenDaoForRedisTemplateUseJdkSerializer dao = new SaTokenDaoForRedisTemplateUseJdkSerializer();
+			SaAloneRedisInject inject = new SaAloneRedisInject();
+			inject.saTokenDao = dao;
+			MockEnvironment env = baseEnv();
+			env.setProperty("sa-token.alone-redis.port", String.valueOf(server.getBindPort()));
+			inject.setEnvironment(env);
+
+			Assertions.assertTrue(dao.isInit);
+			LettuceConnectionFactory factory = (LettuceConnectionFactory) dao.stringRedisTemplate.getConnectionFactory();
+			Assertions.assertFalse(factory.isUseSsl());
+		} finally {
+			JedisMockRedisSupport.stopServer(server);
+		}
 	}
 
 	/** 造一个挂了 JDK 序列化 Dao 的注入器 */
