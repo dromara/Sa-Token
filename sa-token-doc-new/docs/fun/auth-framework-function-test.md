@@ -34,7 +34,7 @@ description: "从 Shiro、Spring Security、JWT 迁移到 Sa-Token：对照登�
 <dependency>
 	<groupId>cn.dev33</groupId>
 	<artifactId>sa-token-spring-boot3-starter</artifactId>
-	<version>1.39.0</version>
+	<version>${sa.top.version}</version>
 </dependency>
 ```
 
@@ -1275,8 +1275,8 @@ public class GlobalException {
 <!-- 在 thymeleaf 标签中使用 Sa-Token -->
 <dependency>
 	<groupId>cn.dev33</groupId>
-	<artifactId>sa-token-dialect-thymeleaf</artifactId>
-	<version>1.39.0</version>
+	<artifactId>sa-token-thymeleaf</artifactId>
+	<version>${sa.top.version}</version>
 </dependency>
 ```
 
@@ -1651,7 +1651,7 @@ pom.xml 引入依赖
 <dependency>
 	<groupId>cn.dev33</groupId>
 	<artifactId>sa-token-redis-template</artifactId>
-	<version>1.39.0</version>
+	<version>${sa.top.version}</version>
 </dependency>
 
 <!-- 提供Redis连接池 -->
