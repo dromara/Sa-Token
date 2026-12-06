@@ -266,7 +266,7 @@ public class SaTokenApplication {
 
 
 ### Q：报错：无效Same-Token：xxxxxxxxxxx
-与之类似的的报错还有：
+与之类似的报错还有：
 - SSO模式二时，报错：无效ticket：xxxxxxxxxx
 - OAuth2模块跨多个项目搭建Server时：报错无效 Access-Token：xxxxxx
 - 微服务做分布式 Session 认证时，报错：无效 Token：xxxxxxxxx
@@ -828,13 +828,13 @@ public class SaTokenConfigure implements WebMvcConfigurer {
 如果你的 `getPermissionList` 里有读数据库的代码，那么你每鉴一次权，系统将访问一次数据库。如果要减小性能消耗，可以把权限数据放在缓存中，参考：[把权限放在缓存里](/fun/jur-cache)。
 
 
-### Q：当我配置不并发登录时，每次登陆都会产生一个新的 Token，旧 Token 依然被保存在 Redis 中，框架为什么不删除呢？
+### Q：当我配置不并发登录时，每次登录都会产生一个新的 Token，旧 Token 依然被保存在 Redis 中，框架为什么不删除呢？
 首先，不删除旧 Token 的原因是为了在旧 Token 再次访问系统时提示他：已被顶下线。
 
 而且这个 Token 不会永远留在 `Redis` 里，在其 TTL 到期后就会自动清除，如果你想让它立即消失，可以：
 
-- 方法一：配置文件把 `is-concurrent` 和 `is-share` 都打开，这样每次登陆都会复用以前的旧 Token，就不会有废弃 Token 产生了。 
-- 方法二：每次登录前把先调用注销方法 `StpUtil.logout(10001)` ，把这个账号的旧登录都给清除了。
+- 方法一：配置文件把 `is-concurrent` 和 `is-share` 都打开，这样每次登录都会复用以前的旧 Token，就不会有废弃 Token 产生了。  
+- 方法二：每次登录前先调用注销方法 `StpUtil.logout(10001)` ，把这个账号的旧登录都给清除了。
 - 方法三：写一个定时任务查询 Redis 值进行删除。
 
 
