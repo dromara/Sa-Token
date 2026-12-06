@@ -198,6 +198,10 @@ window.SA_TOKEN_BLOG_SIDEBAR = [
     "label": "特殊文章",
     "items": [
       {
+        "title": "太强了！Sa-Token 的 PHP 版本！",
+        "url": "special/php.html"
+      },
+      {
         "title": "号外！Sa-Token-Rust 入驻开放原子开源基金会·旋武社区！",
         "url": "special/rust-openatom.html"
       },

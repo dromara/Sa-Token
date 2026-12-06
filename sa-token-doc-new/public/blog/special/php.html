@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<title>太强了！Sa-Token 的 PHP 版本！ - Sa-Token 博客</title>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<meta name="description" content="这是由 Sa-Token 社区成员发起的项目 sa-token-php：把登录认证、权限、踢人、SSO、OAuth2 带到 PHP。本文介绍核心特性、Token 风格与快速开始，方便 PHP 同学复用熟悉的鉴权心智。">
+	<meta name="keywords" content="Sa-Token,Java,权限认证,登录认证,SSO,单点登录,OAuth2,踢人下线">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="canonical" href="https://sa-token.com/blog/special/php.html">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="太强了！Sa-Token 的 PHP 版本！">
+	<meta property="og:description" content="这是由 Sa-Token 社区成员发起的项目 sa-token-php：把登录认证、权限、踢人、SSO、OAuth2 带到 PHP。本文介绍核心特性、Token 风格与快速开始，方便 PHP 同学复用熟悉的鉴权心智。">
+	<meta property="og:url" content="https://sa-token.com/blog/special/php.html">
+	<meta property="og:image" content="https://res.dev33.cn/sa-token-blog/img/cover/php.png">
+	<meta property="og:site_name" content="Sa-Token">
+	<meta property="og:locale" content="zh_CN">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="太强了！Sa-Token 的 PHP 版本！">
+	<meta name="twitter:description" content="这是由 Sa-Token 社区成员发起的项目 sa-token-php：把登录认证、权限、踢人、SSO、OAuth2 带到 PHP。本文介绍核心特性、Token 风格与快速开始，方便 PHP 同学复用熟悉的鉴权心智。">
+	<meta name="twitter:image" content="https://res.dev33.cn/sa-token-blog/img/cover/php.png">
+	<link rel="shortcut icon" type="image/x-icon" href="../../logo.png">
+	<link rel="stylesheet" href="../../static/doc.css">
+	<link rel="stylesheet" href="../../static/vue.css">
+	<link rel="stylesheet" href="../common/blog.css">
+	<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "太强了！Sa-Token 的 PHP 版本！",
+  "description": "这是由 Sa-Token 社区成员发起的项目 sa-token-php：把登录认证、权限、踢人、SSO、OAuth2 带到 PHP。本文介绍核心特性、Token 风格与快速开始，方便 PHP 同学复用熟悉的鉴权心智。",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "url": "https://sa-token.com/blog/special/php.html",
+  "author": {
+    "@type": "Organization",
+    "name": "Sa-Token"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Sa-Token",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sa-token.com/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://sa-token.com/blog/special/php.html"
+  },
+  "image": "https://res.dev33.cn/sa-token-blog/img/cover/php.png"
+}</script>
+</head>
+<body class="blog-page blog-article-page ready">
+	<button type="button" class="blog-sidebar-toggle" aria-label="打开博客目录">☰</button>
+	<div class="blog-sidebar-mask"></div>
+
+		<div class="doc-header">
+		<div class="nav-left">
+			<a href="../../index.html">
+				<div class="logo-box">
+					<img src="../../logo.png" title="logo" alt="Sa-Token" />
+					<span class="logo-text">Sa-Token</span>
+				</div>
+			</a>
+			<span id="translate" class="select-language-box ignore p-none nav-t2"></span>
+		</div>
+		<nav class="nav-right">
+			<div class="sear-box p-none nav-t4" tabindex="-1"></div>
+			<a class="wzi" href="../../index.html">首页</a>
+			<a class="wzi" href="/readme.html">文档</a>
+			<a class="p-none wzi nav-t3" href="/cases.html">案例</a>
+			<a class="wzi nav-active" href="/blog/index.html">博客</a>
+			<div class="zk-box p-none nav-t3">
+				<a class="wzi" href="javascript:;">
+					<span>视频 </span>
+					<span class="zk-icon"></span>
+				</a>
+				<div class="zk-context">
+					<div>
+						<a href="https://www.bilibili.com/video/BV1LzNu6KEsW" target="_blank">乐之者java（登录认证/权限管理/apiKey等）</a>
+						<a href="https://www.bilibili.com/video/BV1PF9QBXEet/?p=53" target="_blank">抓蛙师（23集）</a>
+						<a href="https://www.bilibili.com/video/BV1fsUVBWEyH/" target="_blank">朱老师的小课堂（7集）</a>
+						<a href="https://www.bilibili.com/video/BV1NF1FBpEe6/" target="_blank">王清江唷 SSO篇（29集）</a>
+						<a href="https://www.bilibili.com/video/BV1uZUpYVEst/" target="_blank">fox说技术（7集）</a>
+						<a href="https://www.bilibili.com/video/BV1eFtRezERp?p=87" target="_blank">架构驿站（11集）</a>
+						<a href="https://www.bilibili.com/video/BV1Zt421u7gk/" target="_blank">王清江唷（99集）</a>
+						<a href="https://www.bilibili.com/video/BV1kG411o7Ms/" target="_blank">筑梦信仰-joy（20集）</a>
+						<a href="https://www.bilibili.com/video/BV11u4y197JL/" target="_blank">达达-Java（26集）</a>
+						<a href="https://space.bilibili.com/473679148/video" target="_blank">晒太阳的盐（22集）</a>
+						<div class="zk-fengexian"></div>
+						<a href="https://wj.qq.com/s2/27539608/zzzd/" target="_blank">[ + 课程提交 ]</a>
+					</div>
+				</div>
+			</div>
+			<a class="p-none wzi nav-t3" href="/more/join-group.html">加群</a>
+			<a class="p-none wzi nav-t3" href="/more/demand-commit.html">需求提交</a>
+			<a class="p-none wzi nav-t3" href="/more/sa-token-donate.html">赞助</a>
+			<a class="p-none wzi nav-t2" href="https://sa-max.cn?way=st_doc_top" target="_blank">🔥 SSO/OAuth2 商业版</a>
+			<div class="zk-box p-none nav-t3">
+				<a class="wzi" href="javascript:;">
+					<span>安全推荐 </span>
+					<span class="zk-icon"></span>
+				</a>
+				<div class="zk-context">
+					<div>
+						<a href="https://github.com/FallibleInc/security-guide-for-developers/blob/master/security-checklist-zh.md" target="_blank">开发者安全 Checklist</a>
+						<a href="https://github.com/shieldfy/API-Security-Checklist/blob/master/README-zh.md" target="_blank">API 安全 Checklist</a>
+						<a href="https://github.com/Tencent/secguide" target="_blank">腾讯代码安全指南</a>
+						<a href="https://github.com/LyleMi/Learn-Web-Hacking" target="_blank">Web 安全学习笔记</a>
+						<a href="https://github.com/OWASP/CheatSheetSeries" target="_blank">OWASP Cheat Sheet Series</a>
+						<a href="https://github.com/swisskyrepo/PayloadsAllTheThings" target="_blank">PayloadsAllTheThings</a>
+					</div>
+				</div>
+			</div>
+			<div class="zk-box p-none nav-t2">
+				<a class="wzi" href="javascript:;">
+					<span>相关资源 </span>
+					<span class="zk-icon"></span>
+				</a>
+				<div class="zk-context">
+					<div>
+						<a href="/more/update-log.html">更新日志</a>
+						<a href="/more/common-questions.html">常见报错</a>
+						<a href="/more/tj-gzh.html">推荐公众号</a>
+						<div class="zk-fengexian"></div>
+						<a href="/fun/sa-token-test.html">在线考试</a>
+						<a href="/fun/issue-template.html">在线提问</a>
+						<a href="/more/wenjuan.html">问卷调查</a>
+					</div>
+				</div>
+			</div>
+			<a href="https://github.com/dromara/sa-token" target="_blank" class="github-corner" aria-label="View source on Github" style="position: fixed; right: -16px; padding-left: 0;">
+				<svg viewBox="0 0 250 250" aria-hidden="true">
+					<path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+					<path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+					<path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path>
+				</svg>
+			</a>
+		</nav>
+	</div>
+
+
+	<div class="main-box blog-main-box">
+		<nav class="sidebar blog-sidebar" aria-label="博客目录"></nav>
+		<main class="content blog-content">
+			<div id="main">
+				<div class="markdown-section">
+					<h1>太强了！Sa-Token 的 PHP 版本！</h1>
+					<div class="blog-article-meta"><span>2026-12-06</span><span>特殊文章</span></div>
+					<div class="blog-article-cover"><img src="https://res.dev33.cn/sa-token-blog/img/cover/php.png" alt="太强了！Sa-Token 的 PHP 版本！"></div>
+					<div class="blog-article-body">
+					<p>这是由 Sa-Token 社区成员发起的一个项目：sa-token-php —— sa-token 的 PHP 版本。</p>
+<p>对 PHP 熟悉的同学速来围观啦。</p>
+<p>目前最新版本是 <strong>v0.3.2</strong>。仓库里有 1496 个 PHPUnit 测试、5689 个断言，PHPStan 零错误。运行环境 PHP 8.2 及以上，协议 MIT。API 心智对齐 <a href="https://sa-token.com?way=blog">Sa-Token</a>，代码是独立的 PHP 实现。</p>
+<p>开源地址：</p>
+<ul>
+<li>GitHub：https://github.com/sa-tokens/sa-token-php</li>
+<li>Gitee：https://gitee.com/sa-tokens/sa-token-php</li>
+</ul>
+<p>安装：</p>
+<pre v-pre data-lang="bash"><code class="lang-bash language-bash has-numbering">composer require pohoc/sa-token</code><ul class="code-line-box"><li>1</li></ul></pre>
+<h2 id="te-xing-yi-lan">特性一览</h2>
+<ul>
+<li><strong>登录认证</strong> — 单端/多端登录、同端互斥登录、记住我、踢人下线、账号封禁、临时 Token</li>
+<li><strong>权限认证</strong> — 角色/权限校验、路由拦截鉴权、二级认证、身份切换</li>
+<li><strong>Token 安全</strong> — Token 内容加密（AES-256-CBC / SM4-GCM）、防内容泄露</li>
+<li><strong>Refresh Token</strong> — AccessToken + RefreshToken 双 Token 机制、Token 轮换、无感刷新</li>
+<li><strong>国密全链路</strong> — <code>cryptoType=sm</code> 时自动切换 SM4 加密 + HMAC-SM3 签名 + SM3 JWT</li>
+<li><strong>SSO 单点登录</strong> — 同域 / 跨域 / 前后端分离 / 无 SDK 四种模式，域名校验，参数防丢</li>
+<li><strong>OAuth2.0</strong> — 授权码 / 隐藏式 / 密码 / 客户端凭证 + OpenID Connect + Scope 校验</li>
+<li><strong>JWT 集成</strong> — 扩展参数、无状态模式、混合模式、HS256 / HMAC-SM3 双算法</li>
+<li><strong>Http 认证</strong> — Basic / Digest 一行代码接入</li>
+<li><strong>参数签名</strong> — 跨系统 API 调用签名校验，防篡改、防重放</li>
+<li><strong>API Key</strong> — 第三方接入秘钥授权</li>
+<li><strong>全局过滤器</strong> — CORS、安全响应头、前后置过滤器</li>
+<li><strong>持久层</strong> — 内存 / 文件 / Redis / PSR-16 任意适配，配置驱动自动装配，独立 Redis 分离</li>
+<li><strong>密码加密</strong> — MD5 / SHA1 / SHA256 / HMAC / bcrypt</li>
+<li><strong>多账号体系</strong> — 不同 type 的 StpLogic 实例独立鉴权</li>
+<li><strong>协程安全</strong> — SaRouter 支持协程上下文隔离（Swoole / Hyperf）</li>
+<li><strong>框架无关</strong> — 纯 PHP 实现，PSR-7 / PSR-16 适配，适用于任意框架</li>
+<li><strong>防暴力破解</strong> — 登录失败计数、账号自动锁定、手动解锁</li>
+<li><strong>IP 异常检测</strong> — 登录 IP 历史记录、异地登录告警</li>
+<li><strong>设备管理</strong> — 登录设备注册/踢出、UA 自动解析</li>
+<li><strong>敏感操作验证</strong> — OTP 验证码、安全令牌、场景化验证</li>
+<li><strong>审计日志</strong> — 登录/登出/踢人/封禁/身份切换全链路记录</li>
+<li><strong>RPC 上下文</strong> — 微服务间 Token 透传与验证、拦截器模式</li>
+<li><strong>健康检查工具</strong> — DAO 连接、配置项、Token 状态一键检查</li>
+<li><strong>性能指标收集</strong> — 登录/登出/鉴权/查询性能指标</li>
+<li><strong>Token 指纹绑定</strong> — IP + User-Agent 哈希绑定，防止 Token 盗用</li>
+<li><strong>Token 黑名单</strong> — 手动拉黑 Token，无需等待过期</li>
+<li><strong>配置构建器</strong> — 链式调用 API 配置 SaToken</li>
+</ul>
+<h2 id="huan-jing-yao-qiu">环境要求</h2>
+<ul>
+<li>PHP &gt;= 8.2</li>
+<li>ext-openssl</li>
+<li>ext-redis（可选：使用 Redis 存储适配器时需要）</li>
+</ul>
+<h2 id="kuai-su-kai-shi">快速开始</h2>
+<h3 id="pei-zhi">配置</h3>
+<p>在项目根目录创建 <code>config/sa_token.php</code>：</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">return [
+    'tokenName'       =&gt; 'satoken',
+    'timeout'         =&gt; 86400,
+    'activityTimeout' =&gt; -1,
+    'isReadHeader'    =&gt; true,
+    'isReadCookie'    =&gt; true,
+    'isReadBody'      =&gt; false,
+    'isWriteCookie'   =&gt; true,
+    'isWriteHeader'   =&gt; false,
+    'concurrent'      =&gt; true,
+    'isShare'         =&gt; true,
+    'maxLoginCount'   =&gt; 12,
+    'cryptoType'      =&gt; 'intl',
+];</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li></ul></pre>
+<h3 id="chu-shi-hua">初始化</h3>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">use SaToken\SaToken;
+
+SaToken::init();
+
+SaToken::init([
+    'tokenName' =&gt; 'my-token',
+    'timeout'   =&gt; 7200,
+]);</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li></ul></pre>
+<p>配置构建器：</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">use SaToken\Config\SaTokenConfigBuilder;
+
+$config = (new SaTokenConfigBuilder())
+    -&gt;tokenName('my-token')
+    -&gt;timeout(7200)
+    -&gt;activityTimeout(1800)
+    -&gt;concurrent(true)
+    -&gt;maxLoginCount(12)
+    -&gt;tokenEncrypt(true)
+    -&gt;cryptoType('intl')
+    -&gt;signAlg('sha256')
+    -&gt;tokenFingerprint(true)
+    -&gt;build();
+
+SaToken::init($config);</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li><li>15</li></ul></pre>
+<h3 id="deng-lu-ren-zheng">登录认证</h3>
+<p><code>StpUtil::login()</code> 只负责为已认证用户建立 Sa-Token 会话，不会校验账号密码。请先通过应用的用户认证逻辑确认身份，再把服务端查到的用户 ID 传入；不要直接使用请求提交的 <code>userId</code>。</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">use SaToken\StpUtil;
+
+// 此处假设上游登录流程已经验证了账号凭据。
+$result = StpUtil::login(10001);
+$token = $result-&gt;getAccessToken();
+
+$param = new \SaToken\SaLoginParameter();
+$param-&gt;setDeviceType('PC')-&gt;setIsLastingCookie(true)-&gt;setTimeout(7200);
+$result = StpUtil::login(10001, $param);
+$token = $result-&gt;getAccessToken();
+
+StpUtil::checkLogin();
+$isLogin = StpUtil::isLogin();
+
+$loginId = StpUtil::getLoginId();
+$loginId = StpUtil::getLoginIdAsNotNull();
+
+$tokenValue = StpUtil::getTokenValue();
+$tokenInfo = StpUtil::getTokenInfo();
+
+StpUtil::logout();
+StpUtil::logoutByLoginId(10001);</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li><li>21</li><li>22</li></ul></pre>
+<h2 id="quan-xian-jiao-yan">权限校验</h2>
+<p>实现 <code>SaTokenActionInterface</code> 提供权限和角色：</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">use SaToken\Action\SaTokenActionInterface;
+use SaToken\SaToken;
+
+class MyAction implements SaTokenActionInterface
+{
+    public function getPermissionList(mixed $loginId, string $loginType): array
+    {
+        return ['user:add', 'user:delete', 'user:update'];
+    }
+
+    public function getRoleList(mixed $loginId, string $loginType): array
+    {
+        return ['admin', 'super-admin'];
+    }
+
+    public function generateTokenValue(mixed $loginId, string $loginType): ?string
+    {
+        return null;
+    }
+}
+
+SaToken::setAction(new MyAction());</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li><li>21</li><li>22</li></ul></pre>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">StpUtil::checkPermission('user:add');
+StpUtil::checkPermissionAnd(['user:add', 'user:delete']);
+StpUtil::checkPermissionOr(['user:add', 'user:delete']);
+$has = StpUtil::hasPermission('user:add');
+
+StpUtil::checkRole('admin');
+StpUtil::checkRoleAnd(['admin', 'super-admin']);
+StpUtil::checkRoleOr(['admin', 'super-admin']);
+$has = StpUtil::hasRole('admin');</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li></ul></pre>
+<h2 id="lu-you-jian-quan">路由鉴权</h2>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">use SaToken\SaRouter;
+use SaToken\StpUtil;
+
+SaRouter::match('/user/**')-&gt;check(fn() =&gt; StpUtil::checkLogin());
+SaRouter::match('/admin/**', '/system/**')-&gt;check(fn() =&gt; StpUtil::checkRole('admin'));
+SaRouter::notMatch('/public/**')-&gt;check(fn() =&gt; StpUtil::checkLogin());</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ul></pre>
+<p><code>match()</code> 和 <code>notMatch()</code> 每次调用都会设置新的匹配条件；公开路径排除规则应直接交给 <code>notMatch()</code>，不要再链式调用 <code>match()</code> 覆盖它。</p>
+<p>通配符：<code>**</code> 匹配任意多级路径，<code>*</code> 匹配单级路径。</p>
+<h2 id="ti-ren-xia-xian-yu-zhang-hao-feng-jin">踢人下线与账号封禁</h2>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">StpUtil::kickoutByTokenValue($tokenValue);
+StpUtil::kickout(10001);
+
+StpUtil::disable(10001, 'comment');
+StpUtil::disable(10001, 'comment', 3, 86400);
+
+$isDisable = StpUtil::isDisable(10001, 'comment');
+StpUtil::checkDisable(10001, 'comment');
+$level = StpUtil::getDisableLevel(10001, 'comment');
+
+StpUtil::untieDisable(10001, 'comment');</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li></ul></pre>
+<p><code>logoutByLoginId()</code>、<code>kickout()</code> 和 <code>kickoutByTokenValue()</code> 是管理操作，不会判断当前调用者是否有权注销目标账号或 Token。对外提供这些操作时，必须在应用层校验专用管理权限，并验证目标账号/Token 属于调用者可管理的范围；不要直接把请求参数传入这些方法。</p>
+<p>封禁、解封及按 loginId 查询/操作会话或设备的 API 都是管理原语，本身不做调用者授权。应用必须先检查管理权限和目标范围，不能将请求提交的 loginId 直接传给这些方法。</p>
+<p>二级认证：</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">StpUtil::openSafe(120);
+StpUtil::openSafe(300, 'payment');
+
+StpUtil::checkSafe();
+$isSafe = StpUtil::isSafe();
+StpUtil::checkSafe('payment');
+
+StpUtil::closeSafe();
+StpUtil::closeSafe('payment');</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li></ul></pre>
+<p>身份切换会让当前 Token 后续读取的登录 ID、角色和权限变成目标账号。<code>switchTo()</code> 不会判断调用者是否有权模拟该账号；必须先在应用层检查专用管理权限，并确认目标账号处于允许范围内。</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">StpUtil::checkPermission('user:impersonate');
+StpUtil::switchTo(20002);
+$isSwitch = StpUtil::isSwitch();
+StpUtil::endSwitch();</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li></ul></pre>
+<h2 id="hui-hua-guan-li">会话管理</h2>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">$session = StpUtil::getSession();
+$session = StpUtil::getSessionByLoginId(10001);
+$tokenSession = StpUtil::getTokenSession();
+
+$session-&gt;set('name', '张三');
+$name = $session-&gt;get('name');
+$name = $session-&gt;get('age', 18);
+$has = $session-&gt;has('name');
+$session-&gt;delete('name');
+$session-&gt;update(['key1' =&gt; 'v1', 'key2' =&gt; 'v2']);
+$data = $session-&gt;getDataMap();
+$session-&gt;clear();
+$session-&gt;destroy();</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li></ul></pre>
+<h2 id="refresh-token">Refresh Token</h2>
+<p>AccessToken + RefreshToken 双 Token 机制，AccessToken 短期有效，RefreshToken 长期有效，用于无感刷新：</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">SaToken::init([
+    'timeout'              =&gt; 7200,       // AccessToken 有效期 2 小时
+    'refreshToken'         =&gt; true,       // 启用 RefreshToken
+    'refreshTokenTimeout'  =&gt; 2592000,    // RefreshToken 有效期 30 天
+    'refreshTokenRotation' =&gt; true,       // 刷新时轮换 RefreshToken
+]);</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ul></pre>
+<p>登录时自动创建 RefreshToken（通过响应头 <code>satoken-refresh</code> 返回）：</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">$result = StpUtil::login(10001);
+$accessToken = $result-&gt;getAccessToken();
+$refreshToken = $result-&gt;getRefreshToken(); // refreshToken=true 时有值
+$accessExpire = $result-&gt;getAccessExpire();
+$refreshExpire = $result-&gt;getRefreshExpire();</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li></ul></pre>
+<p>AccessToken 过期后，用 RefreshToken 换取新 Token 对：</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">$result = StpUtil::refreshToken($refreshToken);
+$newAccessToken = $result-&gt;getAccessToken();
+$newRefreshToken = $result-&gt;getRefreshToken(); // rotation=true 时有值</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li></ul></pre>
+<p>安全特性：</p>
+<ul>
+<li>RefreshToken 一次性使用，用完即销毁</li>
+<li>Rotation 模式下每次刷新生成新 RefreshToken，旧 Token 立即失效</li>
+<li>刷新时检查账号封禁状态</li>
+<li>登出自动清除关联的 RefreshToken</li>
+</ul>
+<p>多实例部署不要直接用内存 DAO。踢人下线、黑名单、RefreshToken、SSO 和登录态都需要 Redis 或共享缓存。</p>
+<h2 id="token-feng-ge">Token 风格</h2>
+<p>支持 6 种内置风格 + 自定义生成策略：</p>
+<table>
+<thead>
+<tr>
+<th>风格</th>
+<th>说明</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>标准 UUID（默认）</td>
+<td><code>623368f0-ae24-4f...</code></td>
+</tr>
+<tr>
+<td><code>simple-random</code></td>
+<td>32 位随机字符串</td>
+<td><code>a1b2c3d4e5f6...</code></td>
+</tr>
+<tr>
+<td><code>random-64</code></td>
+<td>64 位随机字符串</td>
+<td><code>a1b2...64chars</code></td>
+</tr>
+<tr>
+<td><code>random-128</code></td>
+<td>128 位随机字符串</td>
+<td><code>a1b2...128chars</code></td>
+</tr>
+<tr>
+<td><code>random-256</code></td>
+<td>256 位随机字符串</td>
+<td><code>a1b2...256chars</code></td>
+</tr>
+<tr>
+<td><code>ticket</code></td>
+<td>24 位随机字符串</td>
+<td>大小写字母和数字</td>
+</tr>
+</tbody>
+</table>
+<p>自定义生成策略：</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">class MyAction implements SaTokenActionInterface
+{
+    public function generateTokenValue(mixed $loginId, string $loginType): ?string
+    {
+        return 'custom-' . $loginId . '-' . bin2hex(random_bytes(16));
+    }
+}</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></ul></pre>
+<h2 id="token-nei-rong-jia-mi">Token 内容加密</h2>
+<p>防止 Token 存储内容泄露，DAO 层透明加解密：</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">SaToken::init([
+    'tokenEncrypt'    =&gt; true,
+    'tokenEncryptKey' =&gt; 'your-secret-key-at-least-32-bytes',
+]);</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li></ul></pre>
+<ul>
+<li>国际算法：AES-256-CBC + HMAC-SHA256</li>
+<li>国密算法：SM4-GCM + HMAC-SM3（需 <code>cryptoType =&gt; 'sm'</code>）</li>
+</ul>
+<h2 id="guo-mi-quan-lian-lu">国密全链路</h2>
+<p>配置 <code>cryptoType =&gt; 'sm'</code> 后，以下环节自动切换国密算法：</p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>国际算法</th>
+<th>国密算法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token 内容加密</td>
+<td>AES-256-CBC</td>
+<td>SM4-GCM</td>
+</tr>
+<tr>
+<td>加密签名</td>
+<td>HMAC-SHA256</td>
+<td>HMAC-SM3</td>
+</tr>
+<tr>
+<td>SSO 参数签名</td>
+<td>HMAC-SHA256</td>
+<td>HMAC-SM3</td>
+</tr>
+<tr>
+<td>JWT 签名</td>
+<td>HS256</td>
+<td>SM3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="jwt-ji-cheng">JWT 集成</h2>
+<p>基本用法：</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">use SaToken\Plugin\SaTokenJwt;
+
+$jwt = new SaTokenJwt([
+    'jwtSecretKey' =&gt; 'your-secret-key-at-least-32-bytes',
+]);
+$token = $jwt-&gt;createToken(10001, 'login');
+$payload = $jwt-&gt;parseToken($token);</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></ul></pre>
+<p>扩展参数：</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">$token = $jwt-&gt;createToken(10001, 'login', null, [
+    'role' =&gt; 'admin',
+    'dept' =&gt; 'IT',
+]);
+
+$extra = $jwt-&gt;getExtraClaims($token);</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ul></pre>
+<p>SM3 签名：</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">$jwt = new SaTokenJwt([
+    'jwtSecretKey' =&gt; 'your-secret-key-at-least-32-bytes',
+    'cryptoType'   =&gt; 'sm',
+]);
+$token = $jwt-&gt;createToken(10001, 'login');</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li></ul></pre>
+<p>无状态模式，Token 自包含所有信息，无需 DAO 存储：</p>
+<pre v-pre data-lang="php"><code class="lang-php language-php has-numbering">use SaToken\SaToken;
+
+SaToken::init([
+    // 通过密钥管理服务注入预生成的随机密钥，至少 32 字节
+    'jwtSecretKey' =&gt; getenv('SA_TOKEN_JWT_SECRET_KEY') ?: '',
+    'jwtStateless' =&gt; true,
+]);
+
+$token = SaToken::getStpLogic()-&gt;loginStateless(10001);</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li></ul></pre>
+<p>无状态 JWT 若启用正值 <code>activityTimeout</code>，会额外在 DAO 保存短期活动标记；标记缺失或超过活动窗口会使 Token 失效。</p>
+<p><code>jwtStateless</code> 控制无状态签发与校验；<code>jwtMode</code> 用于有状态 JWT，支持 <code>simple</code>（默认）和 <code>mixed</code>（同时校验签名 JWT 与 DAO 登录记录）。<code>jwtMixed</code> 不是有效配置项。</p>
+<p>JWT Payload 仅签名、不加密，持有者可以解码读取其中的声明。不要把密码、密钥或其他机密写入 JWT。</p>
+<h2 id="sso-yu-oauth2">SSO 与 OAuth2</h2>
+<p>SSO 四种模式：</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>适用场景</th>
+<th>类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>same-domain</code></td>
+<td>前端同域 + 后端同 Redis</td>
+<td><code>SsoModeSameDomain</code></td>
+</tr>
+<tr>
+<td><code>cross-domain</code></td>
+<td>前端不同域 + 后端同 Redis</td>
+<td><code>SsoModeCrossDomain</code></td>
+</tr>
+<tr>
+<td><code>front-separate</code></td>
+<td>前后端分离</td>
+<td><code>SsoModeFrontSeparate</code></td>
+</tr>
+<tr>
+<td><code>no-sdk</code></td>
+<td>认证中心对接未引入 SDK 的客户端</td>
+<td><code>SsoModeNoSdk</code></td>
+</tr>
+</tbody>
+</table>
+<p>OAuth2 四种授权模式：</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>authorization_code</code></td>
+<td>授权码模式（推荐；公开客户端必须使用 PKCE）</td>
+</tr>
+<tr>
+<td><code>implicit</code></td>
+<td>隐藏式（仅用于旧系统兼容，不建议新部署启用）</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>密码模式（旧式兼容模式；新部署应使用授权码 + PKCE）</td>
+</tr>
+<tr>
+<td><code>client_credentials</code></td>
+<td>客户端凭证模式</td>
+</tr>
+</tbody>
+</table>
+<p>此外支持 <code>refresh_token</code> 刷新、OpenID Connect（签发 RS256 的 <code>id_token</code>）和 Scope 校验。新部署只启用需要的 grant。</p>
+<h2 id="kuang-jia-jie-ru">框架接入</h2>
+<p>仓库提供的是框架无关核心库，不包含 Laravel ServiceProvider、Symfony Bundle 这类框架插件。接入时用中间件接上请求生命周期：</p>
+<ol>
+<li>请求进入时完成 <code>SaToken::init(...)</code>，并立刻调用 <code>SaTokenContext::setRequest(...)</code></li>
+<li>控制器或业务逻辑执行后，将响应对象回写到 <code>SaTokenContext::setResponse(...)</code></li>
+<li>最终返回响应时，优先返回 <code>SaTokenContext::getResponse()</code>，因为登录、登出、RefreshToken 续签可能已经改写 Header / Cookie</li>
+<li>请求结束时执行 <code>SaToken::clearContext()</code>，避免常驻内存、协程或复用 worker 场景下的上下文串用</li>
+</ol>
+<p>只注入 request、没有把 response 写回 <code>SaTokenContext</code> 时，<code>isWriteCookie</code>、<code>isWriteHeader</code> 和 <code>satoken-refresh</code> 响应头都可能失效。</p>
+<p>ThinkPHP、Laravel、Symfony、Hyperf、Swoole 的接线示例见仓库 <code>docs/FRAMEWORK_INTEGRATION.md</code>。</p>
+<h2 id="xiang-mu-jie-gou">项目结构</h2>
+<pre v-pre data-lang="text"><code class="lang-text language-text has-numbering">src/
+├── Action/                         # 业务行为接口
+│   └── SaTokenActionInterface.php
+├── Auth/                           # 认证扩展
+│   ├── SaHttpAuth.php              # Http Basic / Digest
+│   └── SaApiKey.php                # API Key 秘钥授权
+├── Config/
+│   └── SaTokenConfig.php           # 核心配置类
+├── Dao/                            # 持久层
+│   ├── SaTokenDaoInterface.php     # DAO 接口
+│   ├── SaTokenDaoMemory.php        # 内存存储
+│   ├── SaTokenDaoRedis.php         # Redis 存储（支持独立 Redis）
+│   └── SaTokenDaoPsr16.php         # PSR-16 适配
+├── Exception/                      # 异常类
+├── Listener/                       # 事件监听
+├── Middleware/
+│   └── SaGlobalFilter.php          # 全局过滤器（CORS + 安全头）
+├── OAuth2/                         # OAuth2.0 模块
+├── Plugin/                         # 插件
+│   ├── SaTokenCrypto.php           # 加密工具（AES/RSA/HMAC/MD5/SHA/bcrypt/SM）
+│   ├── SaTokenJwt.php              # JWT（HS256/HMAC-SM3 + 扩展参数 + 无状态）
+│   └── SaTokenSmCrypto.php         # 国密插件（SM2 签名验签 + SM3 哈希 + SM4 加解密）
+├── Rpc/                            # 微服务 RPC
+├── Security/                       # 安全模块
+├── Session/                        # 会话维护
+├── Sign/
+│   └── SaSign.php                  # 签名校验（防篡改 + 防重放）
+├── Sso/                            # SSO 单点登录
+├── Util/                           # 工具类
+├── SaLoginParameter.php            # 登录参数类
+├── SaRouter.php                    # 路由鉴权匹配器（协程安全）
+├── SaSession.php                   # 会话管理
+├── SaTerminalInfo.php              # 终端信息
+├── SaToken.php                     # 核心入口类
+├── SaTokenInfo.php                 # Token 信息
+├── StpLogic.php                    # 底层鉴权逻辑
+├── StpUtil.php                     # 静态鉴权入口
+└── TokenManager.php                # Token 管理器</code><ul class="code-line-box"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li><li>21</li><li>22</li><li>23</li><li>24</li><li>25</li><li>26</li><li>27</li><li>28</li><li>29</li><li>30</li><li>31</li><li>32</li><li>33</li><li>34</li><li>35</li><li>36</li><li>37</li><li>38</li></ul></pre>
+<h2 id="kai-yuan-di-zhi">开源地址</h2>
+<p>感兴趣的同学可以来关注一波：</p>
+<ul>
+<li>GitHub：https://github.com/sa-tokens/sa-token-php</li>
+<li>Gitee：https://gitee.com/sa-tokens/sa-token-php</li>
+</ul>
+					</div>
+					<div class="blog-post-nav">
+<a class="blog-post-nav-prev" href="../special/rust-openatom.html">← 号外！Sa-Token-Rust 入驻开放原子开源基金会·旋武社区！</a>
+</div>
+				</div>
+			</div>
+		</main>
+		<div class="doc-right-bj-box">
+			<div class="blog-right-toc-panel">
+				<div class="doc-right-bj-box-title">章节目录</div>
+				<div class="blog-article-toc"><ul class="blog-toc-list">
+<li class="toc-h2"><a href="#te-xing-yi-lan">特性一览</a></li>
+<li class="toc-h2"><a href="#huan-jing-yao-qiu">环境要求</a></li>
+<li class="toc-h2"><a href="#kuai-su-kai-shi">快速开始</a></li>
+<li class="toc-h3"><a href="#pei-zhi">配置</a></li>
+<li class="toc-h3"><a href="#chu-shi-hua">初始化</a></li>
+<li class="toc-h3"><a href="#deng-lu-ren-zheng">登录认证</a></li>
+<li class="toc-h2"><a href="#quan-xian-jiao-yan">权限校验</a></li>
+<li class="toc-h2"><a href="#lu-you-jian-quan">路由鉴权</a></li>
+<li class="toc-h2"><a href="#ti-ren-xia-xian-yu-zhang-hao-feng-jin">踢人下线与账号封禁</a></li>
+<li class="toc-h2"><a href="#hui-hua-guan-li">会话管理</a></li>
+<li class="toc-h2"><a href="#refresh-token">Refresh Token</a></li>
+<li class="toc-h2"><a href="#token-feng-ge">Token 风格</a></li>
+<li class="toc-h2"><a href="#token-nei-rong-jia-mi">Token 内容加密</a></li>
+<li class="toc-h2"><a href="#guo-mi-quan-lian-lu">国密全链路</a></li>
+<li class="toc-h2"><a href="#jwt-ji-cheng">JWT 集成</a></li>
+<li class="toc-h2"><a href="#sso-yu-oauth2">SSO 与 OAuth2</a></li>
+<li class="toc-h2"><a href="#kuang-jia-jie-ru">框架接入</a></li>
+<li class="toc-h2"><a href="#xiang-mu-jie-gou">项目结构</a></li>
+<li class="toc-h2"><a href="#kai-yuan-di-zhi">开源地址</a></li>
+</ul></div>
+			</div>
+						<div class="doc-right-more-item">
+				<div class="ad-box">
+					<div class="ad-title">
+						<span class="ad-tips">推荐</span>
+						<span class="ad-tips ad-close">关闭</span>
+					</div>
+					<div class="top-ad-box" style="margin-bottom: 12px;">
+						<a href="https://sa-max.cn?way=st_r" target="_blank">
+							<div class="mad-bg-box">
+								<div class="mad-context-box">
+									<img class="mad-img" src="/big-file/contact/sa-token-syb-3.png" alt="" />
+									<span class="mad-text">
+										<b>Sa-Token 商业版：轻松搭建 SSO 单点登录、OAuth2.0 统一认证、API Key 认证。全源码交付、可二开。</b>
+									</span>
+								</div>
+							</div>
+						</a>
+					</div>
+				</div>
+				<div class="ew-wa">
+					<p>当前博客已开放版权，所有人均可免费转载，无需联系 Sa-Token 团队获取授权。只需要在转载时保留底部 Sa-Token 官网链接 + 开源仓库链接即可。</p>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<div class="foot-box blog-foot-box">
+		<div class="s-width" style="text-align: center;">
+			Copyright ©2026 Sa-Token java 权限认证 | sa-token.com |
+			<a href="https://beian.miit.gov.cn/" target="_blank">鲁ICP备18046274号-5</a> |
+			<a href="https://beian.mps.gov.cn/#/query/webSearch?code=37011202002956" rel="noreferrer" target="_blank" style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;">
+				<img src="/big-file/index/gonganbeian.png" alt="" style="width:16px;height:16px;flex-shrink:0;">鲁公网安备37011202002956号
+			</a>
+		</div>
+	</div>
+
+	<script src="../../static/jquery.min.js"></script>
+	<script src="../../static/layer-v3.1.1/layer.js"></script>
+	<script src="../../static/translate.min.js"></script>
+	<script src="../../static/sa-translate.js"></script>
+	<script src="../common/prism-core.min.js"></script>
+	<script src="../common/prism-clike.min.js"></script>
+	<script src="../common/prism-markup.min.js"></script>
+	<script src="../common/prism-javascript.min.js"></script>
+	<script src="../common/prism-css.min.js"></script>
+	<script src="../common/prism-bash.min.js"></script>
+	<script src="../../static/prism/prism-java.min.js"></script>
+	<script src="../../static/prism/prism-gradle.min.js"></script>
+	<script src="../../static/prism/prism-yaml.min.js"></script>
+	<script src="../../static/prism/prism-properties.min.js"></script>
+	<script src="../../static/prism/prism-json.min.js"></script>
+	<script src="../../static/prism/prism-typescript.min.js"></script>
+	<script src="../../static/prism/prism-rust.min.js"></script>
+	<script src="../../static/prism/prism-toml.min.js"></script>
+	<script src="../../static/zoom-image.min.js"></script>
+	<script src="../../static/all-version-common.js"></script>
+	<script src="../common/blog-sidebar.js"></script>
+	<script src="../common/blog.js"></script>
+</body>
+</html>
