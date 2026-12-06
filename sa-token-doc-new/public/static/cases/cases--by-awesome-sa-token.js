@@ -15,7 +15,7 @@
  */
 export default {
   "source": "https://gitee.com/sa-tokens/awesome-sa-token",
-  "updatedAt": "2026-10-16",
+  "updatedAt": "2026-12-06",
   "categories": [
     {
       "id": "admin",
@@ -63,7 +63,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--art-design-pro-java.png",
-      "star": 55
+      "star": 56
     },
     {
       "name": "wemirr-platform",
@@ -74,7 +74,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--wemirr-platform.png",
-      "star": 2332
+      "star": 2338
     },
     {
       "name": "Lucky-Admin-Vue3",
@@ -85,7 +85,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--lucky-admin-vue3.png",
-      "star": 5
+      "star": 6
     },
     {
       "name": "灯灯",
@@ -96,7 +96,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--lamp-cloud.png",
-      "star": 5761
+      "star": 5762
     },
     {
       "name": "橙单",
@@ -107,7 +107,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--orange-admin.png",
-      "star": 4632
+      "star": 4635
     },
     {
       "name": "Sz-Admin",
@@ -140,7 +140,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--eubackend.png",
-      "star": 276
+      "star": 274
     },
     {
       "name": "srppms",
@@ -162,7 +162,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--twelvet-fast.png",
-      "star": 68
+      "star": 67
     },
     {
       "name": "Sa-Plus",
@@ -173,7 +173,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--sa-plus.png",
-      "star": 1175
+      "star": 1174
     },
     {
       "name": "dcy-fast",
@@ -184,7 +184,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--dcy-fast.png",
-      "star": 451
+      "star": 452
     },
     {
       "name": "Helio-Boot",
@@ -217,7 +217,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--ruoyi-vue-plus.png",
-      "star": 17098
+      "star": 17294
     },
     {
       "name": "SpringBoot_v2",
@@ -228,7 +228,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--springboot_v2.png",
-      "star": 6098
+      "star": 6095
     },
     {
       "name": "Ruoyi-Satoken",
@@ -261,7 +261,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--bootx-platform.png",
-      "star": 881
+      "star": 880
     },
     {
       "name": "spba-admin",
@@ -327,7 +327,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--magic-boot.png",
-      "star": 536
+      "star": 535
     },
     {
       "name": "chaos",
@@ -338,7 +338,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--chaos.png",
-      "star": 80
+      "star": 82
     },
     {
       "name": "xzadmin",
@@ -360,7 +360,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--snowy.jpg",
-      "star": 33236
+      "star": 33229
     },
     {
       "name": "XyyAdmin",
@@ -382,7 +382,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--frsimple.png",
-      "star": 103
+      "star": 102
     },
     {
       "name": "RuoYi-Vue-CMS",
@@ -393,7 +393,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--ruoyi-vue-cms.png",
-      "star": 627
+      "star": 630
     },
     {
       "name": "springboot-multi-tenant-sa-token",
@@ -448,7 +448,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--warm-sun.png",
-      "star": 186
+      "star": 188
     },
     {
       "name": "ContiNew Admin",
@@ -459,7 +459,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--continew-admin.png",
-      "star": 1433
+      "star": 1459
     },
     {
       "name": "laymini-admin",
@@ -481,7 +481,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--smart-admin.png",
-      "star": 10682
+      "star": 10721
     },
     {
       "name": "Halcyon-Admin",
@@ -525,7 +525,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--ruoyi-fast-service.png",
-      "star": 6419
+      "star": 6423
     },
     {
       "name": "ChestnutCMS",
@@ -536,7 +536,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--chestnutcms.png",
-      "star": 3205
+      "star": 3237
     },
     {
       "name": "SpringBoot-Manager",
@@ -558,7 +558,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--ruoyi-flex.png",
-      "star": 830
+      "star": 829
     },
     {
       "name": "Snowy-Lite",
@@ -569,7 +569,7 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--snowy-lite.png",
-      "star": 746
+      "star": 749
     },
     {
       "name": "SpringBoot-Admin",
@@ -624,7 +624,18 @@ export default {
       "categoryId": "admin",
       "lang": "",
       "cover": "/big-file/index/case/case--zhush-boot4-ai-parent.png",
-      "star": 1
+      "star": 3
+    },
+    {
+      "name": "NuoCao · 糯草",
+      "author": "yulei6",
+      "desc": "基于 Java 17 + Solon + Sa-Token 的轻量级多租户后台管理框架，内置租户隔离、国密加密、权限扩展、双重验证、代码生成、站内信与多语言，模块按插件拆分，可按需裁剪；前端配套 Vue 3 + Element Plus。",
+      "url": "https://gitee.com/yulei6/nuo-cao-server",
+      "category": "后台管理",
+      "categoryId": "admin",
+      "lang": "",
+      "cover": "/big-file/index/case/case--nuo-cao-server.png",
+      "star": 7
     },
     {
       "name": "Lambda Fusion Framework",
@@ -635,7 +646,7 @@ export default {
       "categoryId": "microservice",
       "lang": "",
       "cover": "/big-file/index/case/case--lambda-fusion-framework.png",
-      "star": 64
+      "star": 93
     },
     {
       "name": "XHan Admin",
@@ -646,7 +657,7 @@ export default {
       "categoryId": "microservice",
       "lang": "",
       "cover": "/big-file/index/case/case--xhan-admin.png",
-      "star": 214
+      "star": 213
     },
     {
       "name": "RuoYi-Cloud-Plus",
@@ -657,7 +668,7 @@ export default {
       "categoryId": "microservice",
       "lang": "",
       "cover": "/big-file/index/case/case--ruoyi-cloud-plus.png",
-      "star": 7218
+      "star": 7267
     },
     {
       "name": "Sp-Cloud",
@@ -712,7 +723,7 @@ export default {
       "categoryId": "microservice",
       "lang": "",
       "cover": "/big-file/index/case/case--fhs-framework.png",
-      "star": 845
+      "star": 844
     },
     {
       "name": "Pig-Satoken",
@@ -767,7 +778,7 @@ export default {
       "categoryId": "microservice",
       "lang": "",
       "cover": "/big-file/index/case/case--cloudeon.png",
-      "star": 329
+      "star": 332
     },
     {
       "name": "quick-boot",
@@ -789,7 +800,7 @@ export default {
       "categoryId": "microservice",
       "lang": "",
       "cover": "/big-file/index/case/case--langchat.png",
-      "star": 1312
+      "star": 1372
     },
     {
       "name": "Niucloud-Admin-Java",
@@ -800,7 +811,7 @@ export default {
       "categoryId": "microservice",
       "lang": "",
       "cover": "/big-file/index/case/case--niucloud-admin-java.png",
-      "star": 239
+      "star": 242
     },
     {
       "name": "AI-Tourism",
@@ -811,7 +822,7 @@ export default {
       "categoryId": "microservice",
       "lang": "",
       "cover": "/big-file/index/case/case--ai-tourism.png",
-      "star": 130
+      "star": 136
     },
     {
       "name": "litemall-plus",
@@ -833,7 +844,7 @@ export default {
       "categoryId": "mall",
       "lang": "",
       "cover": "/big-file/index/case/case--mall4j.png",
-      "star": 17119
+      "star": 17124
     },
     {
       "name": "haorong-mall",
@@ -844,7 +855,7 @@ export default {
       "categoryId": "mall",
       "lang": "",
       "cover": "/big-file/index/case/case--haorong-mall.png",
-      "star": 519
+      "star": 521
     },
     {
       "name": "mall-swarm",
@@ -866,7 +877,7 @@ export default {
       "categoryId": "blog",
       "lang": "",
       "cover": "/big-file/index/case/case--blog-satoken.png",
-      "star": 1
+      "star": 2
     },
     {
       "name": "jthink",
@@ -888,7 +899,7 @@ export default {
       "categoryId": "blog",
       "lang": "",
       "cover": "/big-file/index/case/case--shiyi-blog.png",
-      "star": 3045
+      "star": 3041
     },
     {
       "name": "June 12",
@@ -899,7 +910,7 @@ export default {
       "categoryId": "blog",
       "lang": "",
       "cover": "/big-file/index/case/case--june-12.png",
-      "star": 34
+      "star": 33
     },
     {
       "name": "YuanBlog",
@@ -943,7 +954,7 @@ export default {
       "categoryId": "plugin",
       "lang": "",
       "cover": "/big-file/index/case/case--quarkus-sa-token.png",
-      "star": 11
+      "star": 14
     },
     {
       "name": "sa-token-rust",
@@ -954,7 +965,7 @@ export default {
       "categoryId": "lang",
       "lang": "Rust",
       "cover": "/big-file/index/case/case--sa-token-rust.png",
-      "star": 162
+      "star": 168
     },
     {
       "name": "sa-token-go",
@@ -965,18 +976,18 @@ export default {
       "categoryId": "lang",
       "lang": "Go",
       "cover": "/big-file/index/case/case--sa-token-go.png",
-      "star": 199
+      "star": 208
     },
     {
-      "name": "real-token",
-      "author": "jinan-jimeng-network_0",
-      "desc": "一个轻量级 thinkphp6 权限认证框架，让鉴权变得简单、优雅！",
-      "url": "https://gitee.com/jinan-jimeng-network_0/real-token",
+      "name": "sa-token-php",
+      "author": "sa-tokens",
+      "desc": "一个适用于 PHP 生态的轻量级权限认证框架，纯 PHP 实现、框架无关，提供登录认证、权限校验、SSO、OAuth2.0，并支持 Redis 分布式会话。",
+      "url": "https://github.com/sa-tokens/sa-token-php",
       "category": "多语言",
       "categoryId": "lang",
       "lang": "PHP",
-      "cover": "/big-file/index/case/case--real-token.png",
-      "star": 9
+      "cover": "https://res.dev33.cn/sa-token-blog/img/cover/php.png",
+      "star": 13
     },
     {
       "name": "xlt-token",
@@ -987,7 +998,7 @@ export default {
       "categoryId": "lang",
       "lang": "Node.js",
       "cover": "/big-file/index/case/case--xlt-token.png",
-      "star": 33
+      "star": 36
     },
     {
       "name": "customer_work",
@@ -998,7 +1009,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--customer_work.png",
-      "star": 137
+      "star": 174
     },
     {
       "name": "kb-rag",
@@ -1009,7 +1020,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--kb-rag.png",
-      "star": 21
+      "star": 27
     },
     {
       "name": "Petrichor",
@@ -1020,7 +1031,18 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--petrichor.png",
-      "star": 149
+      "star": 161
+    },
+    {
+      "name": "SmartDock",
+      "author": "rickie182",
+      "desc": "通用智能体引擎与用户画像引擎的开源参考实现，前后端单仓。基于 Spring Boot 3.5 + Java 21 + Sa-Token + AgentScope，支持多 Agent 路由、SSE 流式对话、工具调用与 MCP 接入；另含事件源用户画像、行为分析与多租户后台，前端 Vue 3 + Element Plus。",
+      "url": "https://gitee.com/rickie182/smart-dock",
+      "category": "其它",
+      "categoryId": "other",
+      "lang": "",
+      "cover": "/big-file/index/case/case--smart-dock.png",
+      "star": 42
     },
     {
       "name": "Lucky-Auth",
@@ -1064,7 +1086,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--free-fs.png",
-      "star": 1510
+      "star": 1535
     },
     {
       "name": "Glowxq-OJ",
@@ -1075,7 +1097,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--glowxq-oj.png",
-      "star": 328
+      "star": 337
     },
     {
       "name": "FlyFlow",
@@ -1086,7 +1108,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--flyflow.png",
-      "star": 6444
+      "star": 6448
     },
     {
       "name": "Sa-Token-Study",
@@ -1130,7 +1152,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--cubic.png",
-      "star": 1931
+      "star": 1930
     },
     {
       "name": "ChatGPT-WEB",
@@ -1141,7 +1163,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--chatgpt-web.png",
-      "star": 396
+      "star": 394
     },
     {
       "name": "SuperBot-ChatGPTApp",
@@ -1152,7 +1174,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--superbot-chatgptapp.png",
-      "star": 787
+      "star": 788
     },
     {
       "name": "ScribbleHub",
@@ -1163,7 +1185,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--scribblehub.png",
-      "star": 396
+      "star": 394
     },
     {
       "name": "TIME-SEA-chatgpt",
@@ -1174,7 +1196,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--time-sea-chatgpt.png",
-      "star": 454
+      "star": 451
     },
     {
       "name": "SUPERBOT-GPT",
@@ -1185,7 +1207,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--superbot-gpt.png",
-      "star": 787
+      "star": 788
     },
     {
       "name": "DaxPay",
@@ -1196,7 +1218,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--daxpay.png",
-      "star": 1933
+      "star": 1952
     },
     {
       "name": "Dinky",
@@ -1207,7 +1229,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--dinky.png",
-      "star": 3770
+      "star": 3781
     },
     {
       "name": "mldong",
@@ -1218,7 +1240,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--mldong.png",
-      "star": 10014
+      "star": 10001
     },
     {
       "name": "Flow",
@@ -1229,7 +1251,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--flow.png",
-      "star": 2559
+      "star": 2562
     },
     {
       "name": "H5VE-Boot",
@@ -1240,7 +1262,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--h5ve-boot.png",
-      "star": 1762
+      "star": 1761
     },
     {
       "name": "Van-App",
@@ -1251,7 +1273,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--van-app.png",
-      "star": 134
+      "star": 133
     },
     {
       "name": "CourseArragement",
@@ -1262,7 +1284,7 @@ export default {
       "categoryId": "other",
       "lang": "",
       "cover": "/big-file/index/case/case--coursearragement.png",
-      "star": 403
+      "star": 409
     }
   ]
 }
