@@ -83,13 +83,16 @@ body.blog-page.blog-sidebar-open {
 		position: fixed;
 		left: 0;
 		top: 60px;
-		bottom: auto;
+		bottom: 0;
+		box-sizing: border-box;
 		width: var(--doc-left-width, 300px);
+		height: calc(100vh - 60px);
 		max-height: calc(100vh - 60px);
 		overflow-x: hidden;
 		overflow-y: auto;
 		padding: 12px 0 48px;
 		margin-top: 0 !important;
+		transition: none;
 		/* doc.css 有 .sidebar{background-color:transparent!important}，此处必须压过 */
 		background: #fff !important;
 		background-color: #fff !important;
@@ -270,10 +273,12 @@ body.blog-page.blog-sidebar-open {
 	cursor: zoom-in;
 }
 
-/* 标题 + 元信息铺白底，盖住网格（对齐掘金：标题在 .markdown-body 外） */
+/* 标题 + 元信息铺白底，盖住网格
+   margin-top 必须 !important：vue.css 给 .markdown-section > :first-child 写了 margin-top:0!important，否则标题会比本地预览多出一段上边距 */
 .blog-page.blog-article-page #main .markdown-section > h1 {
 	background: #fff;
 	margin: -32px -40px 16px;
+	margin-top: -32px !important;
 	padding: 32px 40px 0;
 }
 
@@ -1284,6 +1289,7 @@ body.blog-page.blog-sidebar-open {
 
 	.blog-page.blog-article-page #main .markdown-section > h1 {
 		margin: -24px -20px 16px;
+		margin-top: -24px !important;
 		padding: 24px 20px 0;
 	}
 
