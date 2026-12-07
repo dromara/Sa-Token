@@ -283,7 +283,7 @@ Sa-Token 社區成員貢獻了多語言實現版本：
 - Rust 版本：[https://github.com/sa-tokens/sa-token-rust](https://github.com/sa-tokens/sa-token-rust)
 - Go 版本：[https://github.com/sa-tokens/sa-token-go](https://github.com/sa-tokens/sa-token-go)
 - NodeJS 版本：[https://github.com/xiaoLangtou/xlt-token](https://github.com/xiaoLangtou/xlt-token)
-- PHP 版本：[https://gitee.com/jinan-jimeng-network_0/real-token](https://gitee.com/jinan-jimeng-network_0/real-token)
+- PHP 版本：[https://github.com/sa-tokens/sa-token-php](https://github.com/sa-tokens/sa-token-php)
 
 我們誠邀對上述語言較為熟練的開發者，一起建設相關版本。🤝
 

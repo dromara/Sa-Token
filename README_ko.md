@@ -283,7 +283,7 @@ Sa-Token 커뮤니티 회원은 다국어 구현 버전에 기여했습니다.
 - Rust 버전: [https://github.com/sa-tokens/sa-token-rust](https://github.com/sa-tokens/sa-token-rust)
 - Go 버전: [https://github.com/sa-tokens/sa-token-go](https://github.com/sa-tokens/sa-token-go)
 - NodeJS 버전: [https://github.com/xiaoLangtou/xlt-token](https://github.com/xiaoLangtou/xlt-token)
-- PHP 버전: [https://gitee.com/jinan-jimeng-network_0/real-token](https://gitee.com/jinan-jimeng-network_0/real-token)
+- PHP 버전: [https://github.com/sa-tokens/sa-token-php](https://github.com/sa-tokens/sa-token-php)
 
 위의 언어에 좀 더 능숙한 개발자들이 함께 관련 버전을 만들어 보도록 진심으로 초대합니다. 🤝
 

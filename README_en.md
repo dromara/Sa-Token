@@ -283,7 +283,7 @@ Sa-Token community members contributed multi-language implementation versions:
 - Rust version: [https://github.com/sa-tokens/sa-token-rust](https://github.com/sa-tokens/sa-token-rust)
 - Go version: [https://github.com/sa-tokens/sa-token-go](https://github.com/sa-tokens/sa-token-go)
 - NodeJS version: [https://github.com/xiaoLangtou/xlt-token](https://github.com/xiaoLangtou/xlt-token)
-- PHP version: [https://gitee.com/jinan-jimeng-network_0/real-token](https://gitee.com/jinan-jimeng-network_0/real-token)
+- PHP version: [https://github.com/sa-tokens/sa-token-php](https://github.com/sa-tokens/sa-token-php)
 
 We sincerely invite developers who are more proficient in the above languages to build relevant versions together. 🤝
 
