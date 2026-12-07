@@ -17,6 +17,8 @@ if not exist "node_modules\" (
   )
 )
 
+title sa-token 文档预览 :5173
+start "" /b cmd /c "for /l %%i in (1,1,12) do @(ping -n 2 127.0.0.1 >nul & title sa-token 文档预览 :5173)"
 call npm run docs:dev -- --open
 if errorlevel 1 (
   echo 预览启动失败
