@@ -12,6 +12,7 @@ import cn.dev33.satoken.oauth2.exception.SaOAuth2Exception;
 import cn.dev33.satoken.oauth2.scope.CommonScope;
 import cn.dev33.satoken.oauth2.scope.handler.OidcScopeHandler;
 import cn.dev33.satoken.router.SaHttpMethod;
+import cn.dev33.satoken.oauth2.sign.OAuth2IdTokenSigner;
 
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -53,7 +54,8 @@ public class OidcDiscoveryProcessor {
         SaResponse response = SaHolder.getResponse();
         response.setHeader("Content-Type", "application/json; charset=utf-8");
         Map<String, Object> map = new LinkedHashMap<>();
-        map.put("keys", Arrays.asList());
+        Object jwk = OAuth2IdTokenSigner.instance.buildJwk();
+        map.put("keys", jwk == null ? Arrays.asList() : Arrays.asList(jwk));
         return map;
     }
 
@@ -72,7 +74,7 @@ public class OidcDiscoveryProcessor {
                 GrantType.password, GrantType.client_credentials));
         map.put("subject_type_supported", Arrays.asList(SaOAuth2Consts.OidcDiscovery.subject_type));
         map.put("id_token_signing_alg_values_supported", Arrays.asList(
-                SaOAuth2Consts.OidcDiscovery.id_token_signing_alg));
+                OAuth2IdTokenSigner.instance.getSigningAlg()));
         map.put("scopes_supported", Arrays.asList(
 				CommonScope.OPENID, CommonScope.UNIONID, CommonScope.USERID, CommonScope.OIDC));
         map.put("claims_supported", Arrays.asList("iss", "sub", "aud", "exp", "iat", "auth_time", "nonce", "acr", "amr", "azp"));

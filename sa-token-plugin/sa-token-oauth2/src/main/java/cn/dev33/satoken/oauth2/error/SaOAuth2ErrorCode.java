@@ -107,6 +107,15 @@ public interface SaOAuth2ErrorCode {
 	/** Password 模式认证失败 */
 	int CODE_30161 = 30161;
 
+	/** OIDC id_token 签名密钥未配置 */
+	int CODE_30171 = 30171;
+
+	/** OIDC id_token 签名密钥解析失败 */
+	int CODE_30172 = 30172;
+
+	/** OIDC id_token 签名算法无效 */
+	int CODE_30173 = 30173;
+
 	/** 其它异常 */
 	int CODE_30191 = 30191;
 

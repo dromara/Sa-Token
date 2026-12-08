@@ -85,4 +85,44 @@ public class OidcDiscoveryProcessorTest {
 		Assertions.assertEquals(Arrays.asList("application/json; charset=utf-8"), contentTypeHolder);
 	}
 
+	@Test
+	public void rs256_discoveryAndJwks_useConfiguredKey() throws Exception {
+		SaOAuth2Manager.getServerConfig().getOidc().setDiscoveryEnabled(true);
+		cn.dev33.satoken.oauth2.sign.OAuth2IdTokenSigner signer =
+				cn.dev33.satoken.oauth2.sign.OAuth2IdTokenSigner.instance;
+		java.util.HashMap<String, String> keys = cn.dev33.satoken.secure.SaSecureUtil.rsaGenerateKeyPair();
+		SaOAuth2Manager.getServerConfig().getOidc()
+				.setIdTokenSigningAlg(SaOAuth2Consts.IdTokenSigningAlg.RS256)
+				.setRs256PrivateKey(keys.get("private"))
+				.setRs256PublicKey(keys.get("public"))
+				.setRs256KeyId("test-rs256");
+
+		Map<String, Object> discoveryMap = OAuth2TestSupport.<Map<String, Object>>withPath(
+				SaOAuth2Consts.Api.openid_configuration, () -> processor.buildDiscovery());
+		Assertions.assertEquals(Arrays.asList("RS256"),
+				discoveryMap.get("id_token_signing_alg_values_supported"));
+
+		Map<String, Object> jwksMap = OAuth2TestSupport.<Map<String, Object>>withPath(
+				SaOAuth2Consts.Api.jwks, () -> processor.jwks(SaHolder.getRequest()));
+		@SuppressWarnings("unchecked")
+		List<Map<String, Object>> jwkList = (List<Map<String, Object>>) jwksMap.get("keys");
+		Assertions.assertEquals(1, jwkList.size());
+		Map<String, Object> jwk = jwkList.get(0);
+		Assertions.assertEquals("RSA", jwk.get("kty"));
+		Assertions.assertEquals("sig", jwk.get("use"));
+		Assertions.assertEquals("RS256", jwk.get("alg"));
+		Assertions.assertEquals("test-rs256", jwk.get("kid"));
+		Assertions.assertNotNull(jwk.get("n"));
+		Assertions.assertNotNull(jwk.get("e"));
+
+		cn.hutool.jwt.JWT jwt = cn.hutool.jwt.JWT.of(signer.sign(
+				new java.util.LinkedHashMap<String, Object>() {{
+					put("iss", "http://iss");
+					put("sub", "10001");
+				}}));
+		Assertions.assertEquals("RS256", jwt.getAlgorithm());
+		Assertions.assertEquals("test-rs256", jwt.getHeader("kid"));
+		Assertions.assertTrue(jwt.setSigner(cn.hutool.jwt.signers.JWTSignerUtil.rs256(signer.publicKey())).verify());
+	}
+
 }

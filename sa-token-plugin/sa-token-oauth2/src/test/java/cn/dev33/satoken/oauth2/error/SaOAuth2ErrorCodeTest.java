@@ -59,6 +59,9 @@ public class SaOAuth2ErrorCodeTest {
 		Assertions.assertEquals(30142, SaOAuth2ErrorCode.CODE_30142);
 		Assertions.assertEquals(30151, SaOAuth2ErrorCode.CODE_30151);
 		Assertions.assertEquals(30161, SaOAuth2ErrorCode.CODE_30161);
+		Assertions.assertEquals(30171, SaOAuth2ErrorCode.CODE_30171);
+		Assertions.assertEquals(30172, SaOAuth2ErrorCode.CODE_30172);
+		Assertions.assertEquals(30173, SaOAuth2ErrorCode.CODE_30173);
 		Assertions.assertEquals(30191, SaOAuth2ErrorCode.CODE_30191);
 	}
 

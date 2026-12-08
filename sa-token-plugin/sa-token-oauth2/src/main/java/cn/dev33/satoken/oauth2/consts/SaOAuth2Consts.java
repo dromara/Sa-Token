@@ -81,7 +81,8 @@ public class SaOAuth2Consts {
 	 */
 	public static final class OidcDiscovery {
 		public static String subject_type = "public";
-		public static String id_token_signing_alg = "HS256";
+		public static String id_token_signing_alg_hs256 = "HS256";
+		public static String id_token_signing_alg_rs256 = "RS256";
 	}
 
 	/**

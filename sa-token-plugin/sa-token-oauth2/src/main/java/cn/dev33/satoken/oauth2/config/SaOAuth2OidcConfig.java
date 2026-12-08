@@ -40,6 +40,18 @@ public class SaOAuth2OidcConfig implements SaJsonType, Serializable {
 	 */
 	public boolean discoveryEnabled = false;
 
+	/** idToken 签名算法，默认 HS256，可选 RS256 */
+	public String idTokenSigningAlg = "HS256";
+
+	/** RS256 签名私钥（PKCS#8 Base64 或 PEM） */
+	public String rs256PrivateKey;
+
+	/** RS256 验签公钥（X.509 Base64 或 PEM） */
+	public String rs256PublicKey;
+
+	/** RS256 公钥 ID，用于 JWKS 与 id_token 的 kid */
+	public String rs256KeyId;
+
 
 	/**
 	 * 获取 iss 值，如不配置则自动计算
@@ -99,12 +111,85 @@ public class SaOAuth2OidcConfig implements SaJsonType, Serializable {
 		return this;
 	}
 
+	/**
+	 * 获取 idToken 签名算法
+	 * @return /
+	 */
+	public String getIdTokenSigningAlg() {
+		return this.idTokenSigningAlg;
+	}
+
+	/**
+	 * 设置 idToken 签名算法
+	 * @param idTokenSigningAlg 签名算法
+	 * @return 对象自身
+	 */
+	public SaOAuth2OidcConfig setIdTokenSigningAlg(String idTokenSigningAlg) {
+		this.idTokenSigningAlg = idTokenSigningAlg;
+		return this;
+	}
+
+	/**
+	 * 获取 RS256 签名私钥
+	 * @return /
+	 */
+	public String getRs256PrivateKey() {
+		return this.rs256PrivateKey;
+	}
+
+	/**
+	 * 设置 RS256 签名私钥
+	 * @param rs256PrivateKey 私钥
+	 * @return 对象自身
+	 */
+	public SaOAuth2OidcConfig setRs256PrivateKey(String rs256PrivateKey) {
+		this.rs256PrivateKey = rs256PrivateKey;
+		return this;
+	}
+
+	/**
+	 * 获取 RS256 验签公钥
+	 * @return /
+	 */
+	public String getRs256PublicKey() {
+		return this.rs256PublicKey;
+	}
+
+	/**
+	 * 设置 RS256 验签公钥
+	 * @param rs256PublicKey 公钥
+	 * @return 对象自身
+	 */
+	public SaOAuth2OidcConfig setRs256PublicKey(String rs256PublicKey) {
+		this.rs256PublicKey = rs256PublicKey;
+		return this;
+	}
+
+	/**
+	 * 获取 RS256 公钥 ID
+	 * @return /
+	 */
+	public String getRs256KeyId() {
+		return this.rs256KeyId;
+	}
+
+	/**
+	 * 设置 RS256 公钥 ID
+	 * @param rs256KeyId 公钥 ID
+	 * @return 对象自身
+	 */
+	public SaOAuth2OidcConfig setRs256KeyId(String rs256KeyId) {
+		this.rs256KeyId = rs256KeyId;
+		return this;
+	}
+
 	@Override
 	public String toString() {
 		return "SaOAuth2OidcConfig{" +
 				"iss='" + iss + '\'' +
 				", idTokenTimeout=" + idTokenTimeout +
 				", discoveryEnabled=" + discoveryEnabled +
+				", idTokenSigningAlg='" + idTokenSigningAlg + '\'' +
 				'}';
 	}
 
