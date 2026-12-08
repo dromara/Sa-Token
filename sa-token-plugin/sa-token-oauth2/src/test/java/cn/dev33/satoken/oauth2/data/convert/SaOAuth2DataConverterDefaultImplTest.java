@@ -93,6 +93,8 @@ public class SaOAuth2DataConverterDefaultImplTest {
 		Assertions.assertEquals(ra.redirectUri, cm.redirectUri);
 		Assertions.assertEquals(ra.scopes, cm.scopes);
 		Assertions.assertEquals("n-1", cm.nonce);
+		Assertions.assertEquals("test-challenge", cm.codeChallenge);
+		Assertions.assertEquals("S256", cm.codeChallengeMethod);
 	}
 
 	/** RequestAuth 转 AccessToken 应该填 Bearer 和过期时间 */
@@ -203,7 +205,9 @@ public class SaOAuth2DataConverterDefaultImplTest {
 				.setRedirectUri(OAuth2TestSupport.REDIRECT)
 				.setResponseType("code")
 				.setScopes(Arrays.asList("openid", "userid"))
-				.setNonce("n-1");
+				.setNonce("n-1")
+				.setCodeChallenge("test-challenge")
+				.setCodeChallengeMethod("S256");
 	}
 
 }

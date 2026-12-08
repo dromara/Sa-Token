@@ -63,6 +63,9 @@ public class SaOAuth2Consts {
 		public static String build_redirect_uri = "build_redirect_uri";
 		public static String Authorization = "Authorization";
 		public static String nonce = "nonce";
+		public static String code_challenge = "code_challenge";
+		public static String code_challenge_method = "code_challenge_method";
+		public static String code_verifier = "code_verifier";
 	}
 
 	/**
@@ -79,6 +82,43 @@ public class SaOAuth2Consts {
 	public static final class OidcDiscovery {
 		public static String subject_type = "public";
 		public static String id_token_signing_alg = "HS256";
+	}
+
+	/**
+	 * PKCE：code_challenge_method 允许值
+	 */
+	public static final class CodeChallengeMethod {
+		public static String plain = "plain";
+		public static String S256 = "S256";
+	}
+
+	/**
+	 * OIDC 支持的 id_token 签名算法
+	 */
+	public static final class IdTokenSigningAlg {
+		public static String HS256 = "HS256";
+		public static String RS256 = "RS256";
+	}
+
+	/**
+	 * JWK 支持的密钥类型
+	 */
+	public static final class JwkKeyType {
+		public static String RSA = "RSA";
+	}
+
+	/**
+	 * JWK 支持的签名算法
+	 */
+	public static final class JwkSigningAlg {
+		public static String RS256 = "RS256";
+	}
+
+	/**
+	 * JWK 公钥使用方式
+	 */
+	public static final class JwkPublicKeyUse {
+		public static String SIG = "sig";
 	}
 
 	/**
