@@ -28,6 +28,7 @@ import cn.dev33.satoken.oauth2.error.SaOAuth2ErrorCode;
 import cn.dev33.satoken.oauth2.exception.SaOAuth2Exception;
 import cn.dev33.satoken.oauth2.function.SaOAuth2ConfirmViewFunction;
 import cn.dev33.satoken.oauth2.function.SaOAuth2DoLoginHandleFunction;
+import cn.dev33.satoken.oauth2.function.SaOAuth2IntrospectPermissionCheckFunction;
 import cn.dev33.satoken.oauth2.function.SaOAuth2NotLoginViewFunction;
 import cn.dev33.satoken.oauth2.function.strategy.*;
 import cn.dev33.satoken.oauth2.granttype.handler.AuthorizationCodeGrantTypeHandler;
@@ -268,6 +269,14 @@ public final class SaOAuth2Strategy {
 	 */
 	public SaTwoParamFunction<Object, String> userAuthorizeClientCheck = (loginId, clientId) -> {
 
+	};
+
+	/**
+	 * OAuth-Server端：令牌内省权限检查，返回 true 代表允许内省该令牌
+	 * <p> 默认策略：只允许内省自己 Client 的令牌，防止令牌探测 </p>
+	 */
+	public SaOAuth2IntrospectPermissionCheckFunction introspectPermissionCheck = (tokenClientId, authClientId) -> {
+		return tokenClientId.equals(authClientId);
 	};
 
 
