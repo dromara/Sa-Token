@@ -88,6 +88,8 @@ public class SaOAuth2DataConverterDefaultImpl implements SaOAuth2DataConverter, 
         cm.loginId = ra.loginId;
         cm.redirectUri = ra.redirectUri;
         cm.nonce = ra.getNonce();
+        cm.codeChallenge = ra.getCodeChallenge();
+        cm.codeChallengeMethod = ra.getCodeChallengeMethod();
         return cm;
     }
 
