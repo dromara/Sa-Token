@@ -35,6 +35,8 @@ public class SaOAuth2Consts {
 		public static String client_token = "/oauth2/client_token";
 		public static String doLogin = "/oauth2/doLogin";
 		public static String doConfirm = "/oauth2/doConfirm";
+		public static String openid_configuration = "/.well-known/openid-configuration";
+		public static String jwks = "/oauth2/jwks.json";
 	}
 	
 	/**
@@ -69,6 +71,14 @@ public class SaOAuth2Consts {
 	public static final class ResponseType {
 		public static String code = "code";
 		public static String token = "token";
+	}
+
+	/**
+	 * OIDC Discovery 固定元数据
+	 */
+	public static final class OidcDiscovery {
+		public static String subject_type = "public";
+		public static String id_token_signing_alg = "HS256";
 	}
 
 	/**

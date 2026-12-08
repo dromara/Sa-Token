@@ -35,6 +35,11 @@ public class SaOAuth2OidcConfig implements SaJsonType, Serializable {
 	/** idToken 有效期（单位秒） 默认十分钟 */
 	public long idTokenTimeout = 60 * 10;
 
+	/**
+	 * 是否开启 OIDC Discovery 与 JWKS 端点，默认关闭
+	 */
+	public boolean discoveryEnabled = false;
+
 
 	/**
 	 * 获取 iss 值，如不配置则自动计算
@@ -76,11 +81,30 @@ public class SaOAuth2OidcConfig implements SaJsonType, Serializable {
 		return this;
 	}
 
+	/**
+	 * 是否开启 OIDC Discovery 与 JWKS 端点
+	 * @return /
+	 */
+	public boolean getDiscoveryEnabled() {
+		return this.discoveryEnabled;
+	}
+
+	/**
+	 * 设置是否开启 OIDC Discovery 与 JWKS 端点
+	 * @param discoveryEnabled 是否开启
+	 * @return 对象自身
+	 */
+	public SaOAuth2OidcConfig setDiscoveryEnabled(boolean discoveryEnabled) {
+		this.discoveryEnabled = discoveryEnabled;
+		return this;
+	}
+
 	@Override
 	public String toString() {
 		return "SaOAuth2OidcConfig{" +
 				"iss='" + iss + '\'' +
 				", idTokenTimeout=" + idTokenTimeout +
+				", discoveryEnabled=" + discoveryEnabled +
 				'}';
 	}
 

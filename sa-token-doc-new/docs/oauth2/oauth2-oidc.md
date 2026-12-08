@@ -67,6 +67,10 @@ public class SaOAuth2DataLoaderImpl implements SaOAuth2DataLoader {
 sa-token:
 	# jwt秘钥 
 	jwt-secret-key: asdasdasifhueuiwyurfewbfjsdafjk
+
+	# 开启 OIDC Discovery / JWKS 端点
+	oidc:
+		discovery-enabled: true
 ```
 
 == properties 风格

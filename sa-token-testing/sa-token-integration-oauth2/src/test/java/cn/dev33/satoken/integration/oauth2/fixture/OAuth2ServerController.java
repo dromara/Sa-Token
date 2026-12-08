@@ -31,4 +31,10 @@ public class OAuth2ServerController {
 		return SaOAuth2ServerProcessor.instance.dister();
 	}
 
+	/** OIDC Discovery 的标准路径不在 /oauth2/ 下 */
+	@RequestMapping("/.well-known/openid-configuration")
+	public Object oidcDiscoveryRequest() {
+		return SaOAuth2ServerProcessor.instance.dister();
+	}
+
 }
