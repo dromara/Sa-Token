@@ -82,7 +82,7 @@ public final class OAuth2Http {
 			}
 			InputStream in = code >= 400 ? conn.getErrorStream() : conn.getInputStream();
 			if (in == null) {
-				return new Resp(code, "", location);
+				return new Resp(code, "", location, conn.getContentType());
 			}
 			ByteArrayOutputStream out = new ByteArrayOutputStream();
 			byte[] buf = new byte[1024];
@@ -90,7 +90,8 @@ public final class OAuth2Http {
 			while ((n = in.read(buf)) >= 0) {
 				out.write(buf, 0, n);
 			}
-			return new Resp(code, new String(out.toByteArray(), StandardCharsets.UTF_8), location);
+			return new Resp(code, new String(out.toByteArray(), StandardCharsets.UTF_8), location,
+					conn.getContentType());
 		} catch (Exception e) {
 			throw new RuntimeException(e);
 		} finally {
@@ -150,12 +151,14 @@ public final class OAuth2Http {
 		public final int status;
 		public final String body;
 		public final String location;
+		public final String contentType;
 
 		/** 记下状态码、响应体和 Location */
-		public Resp(int status, String body, String location) {
+		public Resp(int status, String body, String location, String contentType) {
 			this.status = status;
 			this.body = body;
 			this.location = location;
+			this.contentType = contentType;
 		}
 
 		/** 是不是一次跳转 */
