@@ -159,6 +159,15 @@ public class SaFoxUtilTest {
 		Assertions.assertTrue(SaFoxUtil.vagueMatch("http://sa-sso-client1.com:9001/*", "http://sa-sso-client1.com:9001/sso/login?name=1"));
 		Assertions.assertTrue(SaFoxUtil.vagueMatch("http://sa-sso-client1.com:9001/*", "http://sa-sso-client1.com:9001/sso/login?name=1&age=2"));
 		Assertions.assertFalse(SaFoxUtil.vagueMatch("http://sa-sso-client1.com:9001/*", "http://sa-sso-client1.com:9002"));
+		// 连续 * 与待匹配串中含 *
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("**", ""));
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("user:**", "user:add"));
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("user:*:*", "user:add:list"));
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("*a*b*", "xaaybz"));
+		Assertions.assertFalse(SaFoxUtil.vagueMatch("*a*b*", "xbyaz"));
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("a*c", "a*c"));
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("a*c", "abbbc"));
+		Assertions.assertFalse(SaFoxUtil.vagueMatch("a*c", "abbbd"));
 	}
 	/** isWrapperType 应识别 Java 包装类型 */
     @Test
