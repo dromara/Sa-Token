@@ -1679,4 +1679,18 @@ var donateList = [
 		"msg": '非常优秀的项目',
 		"date": "2026-09-20"
 	},
+	{
+		"name": "大叮当（赞赏码）",
+		"link": "",
+		"money": 20.00,
+		"msg": '感谢提供了这么好的框架，继续加油',
+		"date": "2026-12-06"
+	},
+	{
+		"name": "uViewUI 作者（赞赏码）",
+		"link": "",
+		"money": 168.00,
+		"msg": '<a href="https://foxgit.ai/?ref=61DEDE925B" target="_blank">Fox Git： AI 写代码，Fox Git 帮你看懂、整理、交付</a>',
+		"date": "2026-12-10"
+	},
 ];
