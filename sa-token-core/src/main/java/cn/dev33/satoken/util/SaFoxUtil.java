@@ -301,27 +301,35 @@ public class SaFoxUtil {
 	 * @return /
 	 */
 	private static boolean vagueMatchMethod( String pattern, String str) {
-		int m = str.length();
-		int n = pattern.length();
-		boolean[][] dp = new boolean[m + 1][n + 1];
-		dp[0][0] = true;
-		for (int i = 1; i <= n; ++i) {
-			if (pattern.charAt(i - 1) == '*') {
-				dp[0][i] = true;
+		// 双指针贪心匹配：只保留最近一个 * 的回溯位置，时间 O(m+n)、空间 O(1)，
+		// 避免每次调用都分配 m×n 的二维布尔数组（权限校验是高频调用路径）。
+		int i = 0;			// str 下标
+		int j = 0;			// pattern 下标
+		int star = -1;		// 最近一个 * 在 pattern 中的下标，-1 表示尚未遇到
+		int mark = 0;		// 该 * 当前尝试匹配到的 str 下标
+		while (i < str.length()) {
+			if (j < pattern.length() && pattern.charAt(j) == '*') {
+				// 记录回溯点，先假设 * 匹配空串
+				star = j;
+				mark = i;
+				j++;
+			} else if (j < pattern.length() && pattern.charAt(j) == str.charAt(i)) {
+				i++;
+				j++;
+			} else if (star != -1) {
+				// 失配时回溯到最近的 *，让它多吞一个字符再重试
+				j = star + 1;
+				mark++;
+				i = mark;
 			} else {
-				break;
+				return false;
 			}
 		}
-		for (int i = 1; i <= m; ++i) {
-			for (int j = 1; j <= n; ++j) {
-				if (pattern.charAt(j - 1) == '*') {
-					dp[i][j] = dp[i][j - 1] || dp[i - 1][j];
-				} else if (str.charAt(i - 1) == pattern.charAt(j - 1)) {
-					dp[i][j] = dp[i - 1][j - 1];
-				}
-			}
+		// str 已耗尽，pattern 剩余部分必须全部是 *
+		while (j < pattern.length() && pattern.charAt(j) == '*') {
+			j++;
 		}
-		return dp[m][n];
+		return j == pattern.length();
 	}
 
 	/**
