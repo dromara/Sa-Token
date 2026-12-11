@@ -167,13 +167,17 @@ public class SaOAuth2DataResolverDefaultImplTest {
 				"redirect_uri", OAuth2TestSupport.REDIRECT,
 				"state", "st",
 				"nonce", "n1",
-				"scope", "openid userid"), () -> {
+				"scope", "openid userid",
+				"code_challenge", "test-challenge",
+				"code_challenge_method", "S256"), () -> {
 			RequestAuthModel ra = resolver.readRequestAuthModel(SaHolder.getRequest(), OAuth2TestSupport.LOGIN_ID);
 			Assertions.assertEquals(OAuth2TestSupport.CLIENT_ID, ra.clientId);
 			Assertions.assertEquals("code", ra.responseType);
 			Assertions.assertEquals(OAuth2TestSupport.REDIRECT, ra.redirectUri);
 			Assertions.assertEquals("st", ra.state);
 			Assertions.assertEquals("n1", ra.nonce);
+			Assertions.assertEquals("test-challenge", ra.codeChallenge);
+			Assertions.assertEquals("S256", ra.codeChallengeMethod);
 			Assertions.assertEquals(Arrays.asList("openid", "userid"), ra.scopes);
 			Assertions.assertEquals(OAuth2TestSupport.LOGIN_ID, ra.loginId);
 			return null;

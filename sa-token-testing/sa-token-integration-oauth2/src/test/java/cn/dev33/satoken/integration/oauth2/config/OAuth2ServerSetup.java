@@ -37,6 +37,7 @@ public class OAuth2ServerSetup implements ApplicationRunner {
 	public void run(ApplicationArguments args) {
 		SaOAuth2Manager.setStpLogic(StpUtil.stpLogic);
 		SaOAuth2ServerConfig cfg = SaOAuth2Manager.getServerConfig();
+		cfg.getOidc().setDiscoveryEnabled(true);
 
 		SaClientModel auto = new SaClientModel()
 				.setClientId("1001")
