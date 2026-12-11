@@ -69,6 +69,16 @@ public class RequestAuthModel implements SaJsonType, Serializable {
 	 */
 	public String nonce;
 
+	/**
+	 * PKCE：code_challenge（RFC 7636）
+	 */
+	public String codeChallenge;
+
+	/**
+	 * PKCE：code_challenge_method，plain 或 S256（RFC 7636）
+	 */
+	public String codeChallengeMethod;
+
 	
 	/**
 	 * @return clientId
@@ -183,6 +193,38 @@ public class RequestAuthModel implements SaJsonType, Serializable {
 	}
 
 	/**
+	 * @return codeChallenge
+	 */
+	public String getCodeChallenge() {
+		return codeChallenge;
+	}
+
+	/**
+	 * @param codeChallenge PKCE code_challenge
+	 * @return 对象自身
+	 */
+	public RequestAuthModel setCodeChallenge(String codeChallenge) {
+		this.codeChallenge = codeChallenge;
+		return this;
+	}
+
+	/**
+	 * @return codeChallengeMethod
+	 */
+	public String getCodeChallengeMethod() {
+		return codeChallengeMethod;
+	}
+
+	/**
+	 * @param codeChallengeMethod PKCE code_challenge_method
+	 * @return 对象自身
+	 */
+	public RequestAuthModel setCodeChallengeMethod(String codeChallengeMethod) {
+		this.codeChallengeMethod = codeChallengeMethod;
+		return this;
+	}
+
+	/**
 	 * 数据自检
 	 * @return 对象自身
 	 */
@@ -212,6 +254,8 @@ public class RequestAuthModel implements SaJsonType, Serializable {
 				", responseType='" + responseType + '\'' +
 				", state='" + state + '\'' +
 				", nonce='" + nonce + '\'' +
+				", codeChallenge='" + codeChallenge + '\'' +
+				", codeChallengeMethod='" + codeChallengeMethod + '\'' +
 				'}';
 	}
 

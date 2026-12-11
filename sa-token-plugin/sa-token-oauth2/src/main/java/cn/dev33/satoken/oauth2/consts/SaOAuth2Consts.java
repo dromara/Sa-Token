@@ -61,6 +61,9 @@ public class SaOAuth2Consts {
 		public static String build_redirect_uri = "build_redirect_uri";
 		public static String Authorization = "Authorization";
 		public static String nonce = "nonce";
+		public static String code_challenge = "code_challenge";
+		public static String code_challenge_method = "code_challenge_method";
+		public static String code_verifier = "code_verifier";
 	}
 
 	/**
@@ -69,6 +72,14 @@ public class SaOAuth2Consts {
 	public static final class ResponseType {
 		public static String code = "code";
 		public static String token = "token";
+	}
+
+	/**
+	 * PKCE：code_challenge_method 允许值
+	 */
+	public static final class CodeChallengeMethod {
+		public static String plain = "plain";
+		public static String S256 = "S256";
 	}
 
 	/**
