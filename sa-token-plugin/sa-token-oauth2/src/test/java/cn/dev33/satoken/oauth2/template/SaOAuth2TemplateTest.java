@@ -26,12 +26,15 @@ import cn.dev33.satoken.oauth2.error.SaOAuth2ErrorCode;
 import cn.dev33.satoken.oauth2.exception.SaOAuth2Exception;
 import cn.dev33.satoken.oauth2.support.OAuth2TestSupport;
 import cn.dev33.satoken.oauth2.support.OAuth2Test;
+import cn.dev33.satoken.oauth2.function.SaOAuth2IntrospectPermissionCheckFunction;
+import cn.dev33.satoken.oauth2.strategy.SaOAuth2Strategy;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Map;
 import java.util.List;
 
 /**
@@ -460,6 +463,82 @@ public class SaOAuth2TemplateTest {
 		SaOAuth2Exception ex = Assertions.assertThrows(SaOAuth2Exception.class,
 				() -> tpl.checkClientSecret("null-secret", "any"));
 		Assertions.assertEquals(SaOAuth2ErrorCode.CODE_30115, ex.getCode());
+	}
+
+	/** 有效 access_token 内省：active=true + sub/scope/client_id */
+	@Test
+	public void introspect_accessToken_active() {
+		AccessTokenModel at = generateAt(true);
+		at.expiresTime = System.currentTimeMillis() + 60_000;
+		SaOAuth2Manager.getDao().saveAccessToken(at);
+
+		Map<String, Object> map = tpl.introspectToken(at.accessToken, null, OAuth2TestSupport.CLIENT_ID);
+		Assertions.assertEquals(true, map.get("active"));
+		Assertions.assertEquals("Bearer", map.get("token_type"));
+		Assertions.assertEquals(OAuth2TestSupport.CLIENT_ID, map.get("client_id"));
+		Assertions.assertEquals(String.valueOf(OAuth2TestSupport.LOGIN_ID), map.get("sub"));
+		Assertions.assertNotNull(map.get("exp"));
+	}
+
+	/** 无效令牌内省：active=false */
+	@Test
+	public void introspect_badToken_inactive() {
+		Map<String, Object> map = tpl.introspectToken("no-such-token", null, OAuth2TestSupport.CLIENT_ID);
+		Assertions.assertEquals(false, map.get("active"));
+	}
+
+	/** 默认策略：只能内省自己 Client 的令牌，别的 Client 来查返回 active=false */
+	@Test
+	public void introspect_otherClient_inactive() {
+		AccessTokenModel at = generateAt(true);
+		at.expiresTime = System.currentTimeMillis() + 60_000;
+		SaOAuth2Manager.getDao().saveAccessToken(at);
+
+		Map<String, Object> map = tpl.introspectToken(at.accessToken, null, "other-client");
+		Assertions.assertEquals(false, map.get("active"));
+	}
+
+	/** client_token 内省：active=true 无 sub */
+	@Test
+	public void introspect_clientToken_noSub() {
+		ClientTokenModel ct = SaOAuth2Manager.getDataGenerate().generateClientToken(
+				OAuth2TestSupport.CLIENT_ID, Collections.singletonList("openid"));
+		ct.expiresTime = System.currentTimeMillis() + 60_000;
+		SaOAuth2Manager.getDao().saveClientToken(ct);
+
+		Map<String, Object> map = tpl.introspectToken(ct.clientToken, "client_token", OAuth2TestSupport.CLIENT_ID);
+		Assertions.assertEquals(true, map.get("active"));
+		Assertions.assertNull(map.get("sub"));
+	}
+
+	/** 回收后的令牌内省：active=false */
+	@Test
+	public void introspect_revokedToken_inactive() {
+		AccessTokenModel at = generateAt(true);
+		at.expiresTime = System.currentTimeMillis() + 60_000;
+		SaOAuth2Manager.getDao().saveAccessToken(at);
+		tpl.revokeAccessToken(at.accessToken);
+
+		Map<String, Object> map = tpl.introspectToken(at.accessToken, null, OAuth2TestSupport.CLIENT_ID);
+		Assertions.assertEquals(false, map.get("active"));
+	}
+
+	/** 覆写内省权限策略后，受信任 Client 可以内省他人令牌 */
+	@Test
+	public void introspect_permissionCheckOverride() {
+		AccessTokenModel at = generateAt(true);
+		at.expiresTime = System.currentTimeMillis() + 60_000;
+		SaOAuth2Manager.getDao().saveAccessToken(at);
+
+		SaOAuth2IntrospectPermissionCheckFunction oldFn = SaOAuth2Strategy.instance.introspectPermissionCheck;
+		SaOAuth2Strategy.instance.introspectPermissionCheck = (tokenClientId, authClientId) ->
+				"trusted".equals(authClientId) || tokenClientId.equals(authClientId);
+		try {
+			Map<String, Object> map = tpl.introspectToken(at.accessToken, null, "trusted");
+			Assertions.assertEquals(true, map.get("active"));
+		} finally {
+			SaOAuth2Strategy.instance.introspectPermissionCheck = oldFn;
+		}
 	}
 
 	/** 造一个授权码 */
