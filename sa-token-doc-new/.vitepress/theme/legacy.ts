@@ -102,6 +102,7 @@ export async function bootLegacy() {
   await loadScript('/static/water-change-theme/gsap-3.12.2.min.js')
   await loadScript('/static/water-change-theme/water-change-theme.js')
   await loadScript('/a/star-guide/star-guide.js')
+  await loadScript('/a/g-star-zxysj-2/g-star-zxysj-2.js')
   bindDonate()
   rcTips()
 }

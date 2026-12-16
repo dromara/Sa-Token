@@ -33,7 +33,9 @@
 	/** 内嵌页路径前缀：命中则整份脚本不跑（不上报、不写 id、不拦跳转） */
 	var SKIP_PATH_PREFIXES = [
 		'/a/github-stars-vs/',
-		'/a/star-guide/'
+		'/a/star-guide/',
+		'/a/g-star-zxysj/',
+		'/a/g-star-zxysj-2/'
 	];
 	var OUTBOUND_HOST = 'sa-max.cn';
 
