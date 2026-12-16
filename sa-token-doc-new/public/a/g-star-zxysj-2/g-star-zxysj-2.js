@@ -124,8 +124,9 @@ function isShowGStarZxysj() {
 				localStorage[G_STAR_ZXYSJ_SAVE_KEY] = new Date().getTime();
 			}
 		},
-		// 点击确定：打开投票页，弹窗不关
-		function() {
+		// 点击确定：关掉弹窗，再打开投票页
+		function(index) {
+			layer.close(index);
 			localStorage[G_STAR_ZXYSJ_SAVE_KEY] = new Date().getTime();
 			open(G_STAR_ZXYSJ_VOTE_URL);
 		},
