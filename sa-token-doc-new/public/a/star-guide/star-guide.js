@@ -1,4 +1,9 @@
 
+// 总开关。false 时不弹，也不记页数
+const STAR_GUIDE_ENABLED = false;
+// 本会话第几个不同页面才弹。1 = 打开第一页就弹
+const STAR_GUIDE_SHOW_AT_PAGE = 2;
+
 const STAR_GUIDE_SAVE_KEY = 'isShowStarGuide';
 const STAR_GUIDE_LAST_PATH = 'starGuideLastPath';
 const STAR_GUIDE_PAGE_COUNT = 'starGuidePageCount';
@@ -30,6 +35,10 @@ function starGuideTouchPage() {
 
 // 判断当前是否已弹出
 function isShowStarGuide() {
+	if (!STAR_GUIDE_ENABLED) {
+		return;
+	}
+
 	// 非PC端不检查
 	if(document.body.offsetWidth < 800) {
 		console.log('small screen ... isShowStarGuide ');
@@ -57,8 +66,8 @@ function isShowStarGuide() {
 		console.error(e);
 	}
 
-	// 第一次打开不弹，进到本会话第 2 个页面再弹
-	if (starGuideTouchPage() < 2) {
+	// 没到指定页数先不弹，页数在这一步才 +1
+	if (starGuideTouchPage() < STAR_GUIDE_SHOW_AT_PAGE) {
 		return;
 	}
 
@@ -129,5 +138,7 @@ function bindStarGuideUrlWatch() {
 	window.addEventListener('popstate', onUrlMaybeChange);
 }
 
-bindStarGuideUrlWatch();
-isShowStarGuide();
+if (STAR_GUIDE_ENABLED) {
+	bindStarGuideUrlWatch();
+	isShowStarGuide();
+}
