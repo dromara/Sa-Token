@@ -226,38 +226,5 @@ window.SA_TOKEN_BLOG_SIDEBAR = [
         "url": "special/gvp.html"
       }
     ]
-  },
-  {
-    "label": "其它",
-    "items": [
-      {
-        "title": "初识sa-token，一行代码搞定登录授权！",
-        "url": "other/intro.html"
-      },
-      {
-        "title": "公众号首宣",
-        "url": "other/wechat-launch.html"
-      },
-      {
-        "title": "java中如何踢人下线？封禁某个账号后使其会话立即掉线！",
-        "url": "other/ban-offline.html"
-      },
-      {
-        "title": "Sa-Token之注解鉴权：优雅的将鉴权与业务代码分离！",
-        "url": "other/annotation-split.html"
-      },
-      {
-        "title": "再见 Shiro！权限认证我选择 Sa-Token：简单、优雅！",
-        "url": "other/goodbye-shiro.html"
-      },
-      {
-        "title": "shiro太复杂？快来试试这个轻量级权限认证框架！",
-        "url": "other/vs-shiro.html"
-      },
-      {
-        "title": "sa-token 一个的JavaWeb权限认证框架，强大、简单、好用",
-        "url": "other/javaweb.html"
-      }
-    ]
   }
 ];

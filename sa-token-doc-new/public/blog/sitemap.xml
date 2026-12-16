@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sa-token.com/blog/index.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://sa-token.com/blog/special/php.html</loc>
@@ -93,14 +93,6 @@
     <lastmod>2023-04-24</lastmod>
   </url>
   <url>
-    <loc>https://sa-token.com/blog/other/intro.html</loc>
-    <lastmod>2023-04-24</lastmod>
-  </url>
-  <url>
-    <loc>https://sa-token.com/blog/other/wechat-launch.html</loc>
-    <lastmod>2023-04-24</lastmod>
-  </url>
-  <url>
     <loc>https://sa-token.com/blog/featured/websocket-auth.html</loc>
     <lastmod>2023-04-24</lastmod>
   </url>
@@ -125,10 +117,6 @@
     <lastmod>2023-04-24</lastmod>
   </url>
   <url>
-    <loc>https://sa-token.com/blog/other/ban-offline.html</loc>
-    <lastmod>2023-04-24</lastmod>
-  </url>
-  <url>
     <loc>https://sa-token.com/blog/essays/login-auth.html</loc>
     <lastmod>2023-04-24</lastmod>
   </url>
@@ -146,10 +134,6 @@
   </url>
   <url>
     <loc>https://sa-token.com/blog/essays/permission.html</loc>
-    <lastmod>2023-04-24</lastmod>
-  </url>
-  <url>
-    <loc>https://sa-token.com/blog/other/annotation-split.html</loc>
     <lastmod>2023-04-24</lastmod>
   </url>
   <url>
@@ -217,16 +201,8 @@
     <lastmod>2023-04-24</lastmod>
   </url>
   <url>
-    <loc>https://sa-token.com/blog/other/goodbye-shiro.html</loc>
-    <lastmod>2021-09-02</lastmod>
-  </url>
-  <url>
     <loc>https://sa-token.com/blog/release/sa-token-v1-20-0.html</loc>
     <lastmod>2021-06-17</lastmod>
-  </url>
-  <url>
-    <loc>https://sa-token.com/blog/other/vs-shiro.html</loc>
-    <lastmod>2021-03-15</lastmod>
   </url>
   <url>
     <loc>https://sa-token.com/blog/release/sa-token-v1-9-0.html</loc>
@@ -235,9 +211,5 @@
   <url>
     <loc>https://sa-token.com/blog/release/sa-token-v1-8-0.html</loc>
     <lastmod>2021-01-02</lastmod>
-  </url>
-  <url>
-    <loc>https://sa-token.com/blog/other/javaweb.html</loc>
-    <lastmod>2020-02-20</lastmod>
   </url>
 </urlset>
