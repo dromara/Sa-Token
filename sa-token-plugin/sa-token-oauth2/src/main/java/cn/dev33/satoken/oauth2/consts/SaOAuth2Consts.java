@@ -32,6 +32,7 @@ public class SaOAuth2Consts {
 		public static String token = "/oauth2/token";
 		public static String refresh = "/oauth2/refresh";
 		public static String revoke = "/oauth2/revoke";
+		public static String introspect = "/oauth2/introspect";
 		public static String client_token = "/oauth2/client_token";
 		public static String doLogin = "/oauth2/doLogin";
 		public static String doConfirm = "/oauth2/doConfirm";
@@ -53,6 +54,7 @@ public class SaOAuth2Consts {
 		public static String access_token = "access_token";
 		public static String refresh_token = "refresh_token";
 		public static String client_token = "client_token";
+		public static String token_type_hint = "token_type_hint";
 		public static String grant_type = "grant_type";
 		public static String username = "username";
 		public static String password = "password";
