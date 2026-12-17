@@ -79,6 +79,9 @@ sa-token:
 		password: 
 		# 连接超时时间
 		timeout: 10s
+		# 是否使用 TLS/SSL 连接（Redis 服务端只开 tls-port 时置为 true，默认 false）
+		ssl: 
+			enabled: false
 
 spring: 
 	# 配置业务使用的 Redis 连接 
@@ -117,6 +120,8 @@ sa-token.alone-redis.port=6379
 sa-token.alone-redis.password=
 # 连接超时时间
 sa-token.alone-redis.timeout=10s
+# 是否使用 TLS/SSL 连接（默认为 false）
+sa-token.alone-redis.ssl.enabled=false
 
 ############## 配置业务使用的 Redis 连接 ############## 
 # Redis数据库索引（默认为0）
@@ -141,6 +146,8 @@ spring.redis.timeout=10s
 集群配置说明: alone-redis同样可以配置集群(cluster模式和sentinel模式), 且基础配置参数和spring redis集群配置别无二致
 
 集群配置示例可参考demo项目sa-token-demo-alone-redis-cluster
+
+TLS/SSL 连接: 若 Redis 服务端只开放了 tls-port（禁止明文连接），在 alone-redis 下增加 `ssl.enabled: true` 即可。该开关默认为 false，即保持原有的明文连接行为；开启后使用 JDK 默认信任库校验服务端证书，自签证书请通过 `-Djavax.net.ssl.trustStore` 等方式指定信任库。
 
 
 ### 3、测试
