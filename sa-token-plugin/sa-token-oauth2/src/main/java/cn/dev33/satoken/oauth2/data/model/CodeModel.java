@@ -61,6 +61,16 @@ public class CodeModel implements SaJsonType, Serializable {
 	public String nonce;
 
 	/**
+	 * PKCE：code_challenge（RFC 7636）
+	 */
+	public String codeChallenge;
+
+	/**
+	 * PKCE：code_challenge_method，plain 或 S256（RFC 7636）
+	 */
+	public String codeChallengeMethod;
+
+	/**
 	 * 创建时间，13位时间戳
 	 */
 	public long createTime;
@@ -145,6 +155,24 @@ public class CodeModel implements SaJsonType, Serializable {
 		return this;
 	}
 
+	public String getCodeChallenge() {
+		return codeChallenge;
+	}
+
+	public CodeModel setCodeChallenge(String codeChallenge) {
+		this.codeChallenge = codeChallenge;
+		return this;
+	}
+
+	public String getCodeChallengeMethod() {
+		return codeChallengeMethod;
+	}
+
+	public CodeModel setCodeChallengeMethod(String codeChallengeMethod) {
+		this.codeChallengeMethod = codeChallengeMethod;
+		return this;
+	}
+
 	public long getCreateTime() {
 		return createTime;
 	}
@@ -163,6 +191,8 @@ public class CodeModel implements SaJsonType, Serializable {
 				", loginId=" + loginId +
 				", redirectUri='" + redirectUri + '\'' +
 				", nonce='" + nonce + '\'' +
+				", codeChallenge='" + codeChallenge + '\'' +
+				", codeChallengeMethod='" + codeChallengeMethod + '\'' +
 				", createTime=" + createTime +
 				'}';
 	}
