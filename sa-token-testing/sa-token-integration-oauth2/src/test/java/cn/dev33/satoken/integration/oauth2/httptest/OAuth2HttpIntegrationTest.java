@@ -49,6 +49,29 @@ public class OAuth2HttpIntegrationTest {
 		Assertions.assertNull(resp.location);
 	}
 
+	/** Discovery should expose absolute endpoint URLs as JSON */
+	@Test
+	public void openidDiscovery_returnsJsonEndpoints() {
+		OAuth2Http.Session browser = new OAuth2Http.Session();
+		OAuth2Http.Resp resp = browser.get(port, "/.well-known/openid-configuration");
+		Assertions.assertEquals(200, resp.status);
+		Assertions.assertTrue(resp.contentType.contains("application/json"));
+		Assertions.assertTrue(resp.body.contains("\"issuer\":\"http://127.0.0.1:" + port + "\""));
+		Assertions.assertTrue(resp.body.contains(
+				"\"authorization_endpoint\":\"http://127.0.0.1:" + port + "/oauth2/authorize\""));
+		Assertions.assertTrue(resp.body.contains("\"jwks_uri\":\"http://127.0.0.1:" + port + "/oauth2/jwks.json\""));
+	}
+
+	/** JWKS should return an empty key set while only HS256 is supported */
+	@Test
+	public void jwks_returnsEmptyKeys() {
+		OAuth2Http.Session browser = new OAuth2Http.Session();
+		OAuth2Http.Resp resp = browser.get(port, "/oauth2/jwks.json");
+		Assertions.assertEquals(200, resp.status);
+		Assertions.assertTrue(resp.contentType.contains("application/json"));
+		Assertions.assertEquals("{\"keys\":[]}", resp.body);
+	}
+
 	/** 账号密码错了 doLogin 应该失败 JSON */
 	@Test
 	public void doLogin_badPassword_returnsError() {

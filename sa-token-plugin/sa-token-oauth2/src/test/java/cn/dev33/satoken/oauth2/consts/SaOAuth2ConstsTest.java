@@ -32,6 +32,12 @@ public class SaOAuth2ConstsTest {
 		new SaOAuth2Consts.ResponseType();
 		new SaOAuth2Consts.TokenType();
 		new SaOAuth2Consts.ExtraField();
+		new SaOAuth2Consts.OidcDiscovery();
+		new SaOAuth2Consts.CodeChallengeMethod();
+		new SaOAuth2Consts.IdTokenSigningAlg();
+		new SaOAuth2Consts.JwkKeyType();
+		new SaOAuth2Consts.JwkSigningAlg();
+		new SaOAuth2Consts.JwkPublicKeyUse();
 		new GrantType();
 	}
 
