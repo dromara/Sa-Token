@@ -63,6 +63,12 @@ public class SaOAuth2ServerProcessor {
 		// 获取变量
 		SaRequest req = SaHolder.getRequest();
 
+		// OIDC Discovery / JWKS
+		Object oidcResult = OidcDiscoveryProcessor.instance.dister();
+		if(!SaOAuth2Consts.NOT_HANDLE.equals(oidcResult)) {
+			return oidcResult;
+		}
+
 		// ------------------ 路由分发 ------------------
 
 		// 模式一：Code授权码 || 模式二：隐藏式
