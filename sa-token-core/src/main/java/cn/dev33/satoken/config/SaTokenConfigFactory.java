@@ -75,8 +75,7 @@ public class SaTokenConfigFactory {
 	 */
 	private static Map<String, String> readPropToMap(String propertiesPath) {
 		Map<String, String> map = new HashMap<>(16);
-		try {
-			InputStream is = SaTokenConfigFactory.class.getClassLoader().getResourceAsStream(propertiesPath);
+		try (InputStream is = SaTokenConfigFactory.class.getClassLoader().getResourceAsStream(propertiesPath)) {
 			if (is == null) {
 				return null;
 			}
