@@ -597,6 +597,82 @@ public class SaFoxUtilTest {
 		Assertions.assertDoesNotThrow(SaFoxUtil::printSaToken);
 	}
 
+	@Test
+	public void vagueMatch_should_handle_boundary_cases() {
+		// 连续 * 等价于单个 *
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("**", ""));
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("**", "abc"));
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("a**b", "ab"));
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("a**b", "axxxb"));
+		// 前导 *
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("*abc", "abc"));
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("*abc", "xxabc"));
+		Assertions.assertFalse(SaFoxUtil.vagueMatch("*abc", "ab"));
+		// 全通配
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("*", ""));
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("*", "anything"));
+		// 待匹配串本身含 *
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("*", "*"));
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("a*", "a*b"));
+		// 空串
+		Assertions.assertTrue(SaFoxUtil.vagueMatch("", ""));
+		Assertions.assertFalse(SaFoxUtil.vagueMatch("", "a"));
+		Assertions.assertFalse(SaFoxUtil.vagueMatch("a", ""));
+	}
+
+	@Test
+	public void vagueMatch_should_match_reference_dp_exhaustively() {
+		// 在 {a, b, *} 字母表上穷举长度 0-4 的全部 pattern × str 组合，与原 DP 实现逐例比对
+		char[] alphabet = { 'a', 'b', '*' };
+		List<String> words = new ArrayList<>();
+		generateWords(alphabet, 4, new StringBuilder(), words);
+		for (String pattern : words) {
+			for (String str : words) {
+				Assertions.assertEquals(
+						vagueMatchReference(pattern, str),
+						SaFoxUtil.vagueMatch(pattern, str),
+						"pattern=[" + pattern + "], str=[" + str + "]");
+			}
+		}
+	}
+
+	private static void generateWords(char[] alphabet, int maxLength, StringBuilder current, List<String> out) {
+		out.add(current.toString());
+		if (current.length() == maxLength) {
+			return;
+		}
+		for (char c : alphabet) {
+			current.append(c);
+			generateWords(alphabet, maxLength, current, out);
+			current.setLength(current.length() - 1);
+		}
+	}
+
+	/** 原 DP 实现，作为等价性比对的参照。 */
+	private static boolean vagueMatchReference(String pattern, String str) {
+		int m = str.length();
+		int n = pattern.length();
+		boolean[][] dp = new boolean[m + 1][n + 1];
+		dp[0][0] = true;
+		for (int i = 1; i <= n; ++i) {
+			if (pattern.charAt(i - 1) == '*') {
+				dp[0][i] = true;
+			} else {
+				break;
+			}
+		}
+		for (int i = 1; i <= m; ++i) {
+			for (int j = 1; j <= n; ++j) {
+				if (pattern.charAt(j - 1) == '*') {
+					dp[i][j] = dp[i][j - 1] || dp[i - 1][j];
+				} else if (str.charAt(i - 1) == pattern.charAt(j - 1)) {
+					dp[i][j] = dp[i - 1][j - 1];
+				}
+			}
+		}
+		return dp[m][n];
+	}
+
 	public static class SimpleBean {
 		public String name;
 		public int age;
