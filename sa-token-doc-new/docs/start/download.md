@@ -202,7 +202,7 @@ implementation 'cn.dev33:sa-token-core:${sa.top.version}'
 
 
 ## 测试版
-更多内测版本了解：[Sa-Token 最新版本](https://gitee.com/dromara/sa-token/blob/dev/sa-token-doc/start/new-version.md)
+更多内测版本了解：[Sa-Token 最新版本](/start/new-version)
 
 Maven依赖一直无法加载成功？[参考解决方案](https://sa-token.com/start/maven-pull.html)
 

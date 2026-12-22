@@ -2,13 +2,13 @@
 title: "SpringBoot 集成 Sa-Token 示例"
 keywords: "Sa-Token,sa-token,satoken,Sa-Token文档,在 SpringBoot 环境集成,Spring Boot"
 
-description: "从零把 Sa-Token 接到 Spring Boot：引入 sa-token-spring-boot-starter（Boot 3/4 换对应包），yml 配 token-name 与 timeout，五步完成 StpUtil.login、isLogin，对照官方 sa-token-demo-springboot。"
+description: "从零把 Sa-Token 接到 Spring Boot：引入 sa-token-spring-boot-starter（Boot 3/4 换对应包），yml 配 token-name 与 timeout，六步完成 StpUtil.login、isLogin，对照官方 sa-token-demo-springboot。"
 ---
 
 # SpringBoot 集成 Sa-Token 示例
 
 
-本篇带你从零开始集成 Sa-Token，只需简单 5 步，你就可以快速熟悉框架的使用姿势。
+本篇带你从零开始集成 Sa-Token，只需简单 6 步，你就可以快速熟悉框架的使用姿势。
 
 整合示例在官方仓库的`/sa-token-demo/sa-token-demo-springboot`文件夹下，如遇到难点可结合源码进行学习测试。[Sa-Token 集成示例大全下载](/more/download-demos) 。
 
@@ -50,7 +50,7 @@ implementation 'cn.dev33:sa-token-spring-boot-starter:${sa.top.version}'
 
 Maven依赖一直无法加载成功？[参考解决方案](https://sa-token.com/start/maven-pull.html)
 
-更多内测版本了解：[Sa-Token最新版本](https://gitee.com/dromara/sa-token/blob/dev/sa-token-doc/start/new-version.md)
+更多内测版本了解：[Sa-Token最新版本](/start/new-version)
 
 ### 3、设置配置文件
 你可以**零配置启动项目** ，但同时你也可以在 `application.yml` 中增加如下配置，定制性使用框架：
