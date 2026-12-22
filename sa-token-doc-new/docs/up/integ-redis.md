@@ -2,7 +2,7 @@
 title: "Sa-Token 集成 Redis"
 keywords: "Sa-Token,sa-token,satoken,Sa-Token文档,集成 Redis,深入,Redis"
 
-description: "Sa-Token 集成 Redis：引入 sa-token-redis-template 将会话迁到 Redis，避免重启丢失与多节点不一致；可换 Fastjson 或 Redisson，注意 Redis 6.0 KEEPTTL、Boot3 用 spring.data.redis，多项目用 db、wrapKey 隔离。"
+description: "Sa-Token 集成 Redis：引入 sa-token-redis-template 将会话迁到 Redis，避免重启丢失与多节点不一致；可换 Fastjson 或 Redisson，注意 Redis 6.0 KEEPTTL、Boot3/4 用 spring.data.redis，多项目用 db、wrapKey 隔离。"
 ---
 
 # Sa-Token 集成 Redis 
@@ -228,7 +228,7 @@ spring.redis.lettuce.pool.min-idle=0
 
 
 ::: warning 小提示
-如果你使用的是 SpringBoot3.x 版本，则需要将前缀 `spring.redis` 改为 `spring.data.redis`。
+如果你使用的是 SpringBoot3.x 或 SpringBoot4.x 版本，则需要将前缀 `spring.redis` 改为 `spring.data.redis`。
 :::
 
 
@@ -245,7 +245,7 @@ Sa-Token-Redis 集成包的版本尽量与 Sa-Token-Starter 集成包的版本�
 
 **方式 1：使用不同的 db 索引**
 
-Redis 默认提供 16 个 database，每个项目配置不同的 `spring.redis.database`（SpringBoot3 为 `spring.data.redis.database`）即可。
+Redis 默认提供 16 个 database，每个项目配置不同的 `spring.redis.database`（SpringBoot3 / SpringBoot4 为 `spring.data.redis.database`）即可。
 
 **方式 2：配置不同的 `sa-token.token-name`**
 
@@ -357,7 +357,7 @@ implementation 'cn.dev33:sa-token-redisson-spring-boot-starter:${sa.top.version}
 :::
 
 
-配置 Redis 连接即可（与官方 Redisson starter 相同）。Spring Boot 3.x 请将前缀 `spring.redis` 改为 `spring.data.redis`：
+配置 Redis 连接即可（与官方 Redisson starter 相同）。Spring Boot 3.x / 4.x 请将前缀 `spring.redis` 改为 `spring.data.redis`：
 
 :::tabs
 == yaml 风格
