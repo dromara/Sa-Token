@@ -76,6 +76,12 @@ session.getDouble(key);   // 取值 (转double类型)
 session.getFloat(key);   // 取值 (转float类型)
 session.getModel(key, clazz);   // 取值 (指定转换类型)
 session.getModel(key, clazz, defaultValue);   // 取值 (指定转换类型, 并指定值为Null时返回的默认值)
+session.getList(key, elementClass);   // 取值 (指定 List 元素类型，值为 null 时返回空 List)
+session.getSet(key, elementClass);   // 取值 (指定 Set 元素类型，值为 null 时返回空 Set)
+session.getMap(key, keyClass, valueClass);   // 取值 (指定 Map 键值类型，值为 null 时返回空 Map)
+session.getList(key, elementClass, () -> {});   // 取值 (指定 List 元素类型；值为 null 时执行 fun 获取值并写入)
+session.getSet(key, elementClass, () -> {});   // 取值 (指定 Set 元素类型；值为 null 时执行 fun 获取值并写入)
+session.getMap(key, keyClass, valueClass, () -> {});   // 取值 (指定 Map 键值类型；值为 null 时执行 fun 获取值并写入)
 session.has(key);   // 是否含有某个key
 session.set(key, value);   // 写值
 session.setByNull(key, value);   // 写值 (只有在此 key 原本无值的情况下才会写入)

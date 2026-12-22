@@ -115,6 +115,9 @@ session.getDouble("result");   // 取值 (转double类型)
 session.getFloat("result");    // 取值 (转float类型)
 session.getModel("key", Student.class);     // 取值 (指定转换类型)
 session.getModel("key", Student.class, <defaultValue>);  // 取值 (指定转换类型, 并指定值为Null时返回的默认值)
+session.getList("key", Student.class);     // 取值 (指定 List 元素类型，值为 null 时返回空 List)
+session.getSet("key", Student.class);      // 取值 (指定 Set 元素类型，值为 null 时返回空 Set)
+session.getMap("key", String.class, Student.class);  // 取值 (指定 Map 键值类型，值为 null 时返回空 Map)
 
 // 是否含有某个key (返回 true 或 false)
 session.has("key"); 
