@@ -20,13 +20,12 @@ description: "Sa-Token 仓库目录：core 内核、Spring Boot 2/3/4 依赖隔�
 	├── sa-token-plugin                       // [插件] Sa-Token 插件合集
 	├── sa-token-demo                         // [示例] Sa-Token 示例合集
 	├── sa-token-test                         // [测试] Sa-Token 单元测试合集
-	├── sa-token-doc                          // [文档] Sa-Token 开发文档 
-	├── MEMO                                  // [备忘] 内部备忘录、开发记录
+	├── sa-token-doc-new                      // [文档] Sa-Token 开发文档 
 	├── pom.xml                               // [依赖] 顶级pom文件 
 	├── LICENSE                               // 开源协议
 	├── mvn clean.bat                         // 一键 mvn clean 核心包+所有示例包
 	├── mvn test.bat                          // 一键单元测试 
-	├── preview-doc.bat                       // 一键预览开发文档
+	├── preview-doc-new.bat                   // 一键预览开发文档
 	├── README.md                             // 仓库自述文件 
 ```
 
@@ -179,13 +178,12 @@ description: "Sa-Token 仓库目录：core 内核、Spring Boot 2/3/4 依赖隔�
 		├── sa-token-json-test                  // [测试] Sa-Token json 序列化测试（Jackson / Snack4 白名单等）
 		├── sa-token-jackson3-test              // [测试] Sa-Token Jackson3 整合测试（含 DefaultTyping 白名单）
 		├── sa-token-serializer-test            // [测试] Sa-Token 序列化测试
-	├── sa-token-doc                          // [文档] Sa-Token 开发文档 
-	├── MEMO                                  // [备忘] 内部备忘录、开发记录
+	├── sa-token-doc-new                      // [文档] Sa-Token 开发文档 
 	├── pom.xml                               // [依赖] 顶级pom文件 
 	├── LICENSE                               // 开源协议
 	├── mvn clean.bat                         // 一键 mvn clean 核心包+所有示例包
 	├── mvn test.bat                          // 一键单元测试 
-	├── preview-doc.bat                       // 一键预览开发文档
+	├── preview-doc-new.bat                   // 一键预览开发文档
 	├── README.md                             // 仓库自述文件 
 ```
 

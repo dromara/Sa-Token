@@ -82,5 +82,5 @@ java: 程序包cn.dev33.satoken.apikey不存在
 
 ### 4、运行文档
 
-根目录双击执行 `preview-doc.bat` 可在本地预览 `sa-token-doc` 文档。
+根目录双击执行 `preview-doc-new.bat` 可在本地预览 `sa-token-doc-new` 文档。
 

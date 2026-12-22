@@ -1086,7 +1086,7 @@ public class MyStpLogic extends StpLogic {
 
 
 ### Q：文档是否能下载？是否有离线版？
-文档已完整开源，请访问 Sa-Token 官方仓库，根目录下的 sa-token-doc 文件夹就是文档。
+文档已完整开源，请访问 Sa-Token 官方仓库，根目录下的 sa-token-doc-new 文件夹就是文档。
 
 
 
