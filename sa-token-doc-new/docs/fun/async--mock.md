@@ -53,6 +53,62 @@ public SaResult isLogin2() {
 更多使用姿势请参考仓库示例：[Async-TestController.java](https://gitee.com/dromara/sa-token/blob/master/sa-token-demo/sa-token-demo-async/src/main/java/com/pj/test/TestController.java)
 
 
+### JDK 25 结构化并发中的上下文
+
+如果由应用自己管理上下文的生命周期，可以实现 `SaTokenContextForReadOnly`，用 [ScopedValue](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ScopedValue.html) 绑定一次调用的上下文。在绑定范围内打开 [StructuredTaskScope](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/StructuredTaskScope.html)，通过 `fork` 创建的子任务就能用 `SaHolder` 读取它。退出绑定范围时，即使抛出异常，也会自动恢复外层绑定。
+
+下面是一个独立 Java 程序，使用 `sa-token-core` 的 Mock 对象演示只读访问。JDK 25 中 `ScopedValue` 已正式发布，`StructuredTaskScope` 仍是预览 API。将代码保存为 `ScopedContextDemo.java`，在 JDK 25 下用 `java --enable-preview --source 25 -cp sa-token-core-1.46.0.jar ScopedContextDemo.java` 运行，输出为 `request-1`。
+
+```java
+import cn.dev33.satoken.SaManager;
+import cn.dev33.satoken.context.SaHolder;
+import cn.dev33.satoken.context.SaTokenContextForReadOnly;
+import cn.dev33.satoken.context.mock.SaRequestForMock;
+import cn.dev33.satoken.context.mock.SaResponseForMock;
+import cn.dev33.satoken.context.mock.SaStorageForMock;
+import cn.dev33.satoken.context.model.SaTokenContextModelBox;
+import cn.dev33.satoken.exception.SaTokenContextException;
+import java.util.concurrent.StructuredTaskScope;
+
+public class ScopedContextDemo implements SaTokenContextForReadOnly {
+    private static final ScopedValue<SaTokenContextModelBox> CONTEXT = ScopedValue.newInstance();
+
+    @Override
+    public boolean isValid() {
+        return CONTEXT.isBound();
+    }
+
+    @Override
+    public SaTokenContextModelBox getModelBox() {
+        if (!isValid()) {
+            throw new SaTokenContextException("SaTokenContext 上下文尚未初始化");
+        }
+        return CONTEXT.get();
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        // 独立应用启动时注册一次
+        SaManager.setSaTokenContext(new ScopedContextDemo());
+
+        // 每次调用单独创建并绑定上下文
+        var storage = new SaStorageForMock().set("traceId", "request-1");
+        var box = new SaTokenContextModelBox(new SaRequestForMock(), new SaResponseForMock(), storage);
+        Object traceId = ScopedValue.where(CONTEXT, box).call(() -> {
+            try (var scope = StructuredTaskScope.open()) {
+                var task = scope.fork(() -> SaHolder.getStorage().get("traceId"));
+                scope.join();
+                return task.get();
+            }
+        });
+        System.out.println(traceId);
+    }
+}
+```
+
+- `SaManager.setSaTokenContext` 会替换全局实现。请勿在每个请求中切换，也不要直接覆盖 Web 框架已注册的上下文。此只读实现不通过 `setContext` 和 `clearContext` 管理绑定。
+- 子任务共享同一个对象。绑定不会让请求、响应或存储对象变得线程安全。不要在多个子任务中并发修改它们，也不要让它们超出请求的生命周期。
+- 普通线程池、`@Async` 和 `CompletableFuture.supplyAsync` 不会自动继承此绑定。使用虚拟线程本身也不保证继承。
+
 ### 响应式上下文
 
 在 WebFlux / Spring Cloud 等响应式环境下调用 Sa-Token 的同步 API 也有可能发生上下文异常：
