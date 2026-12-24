@@ -1,5 +1,5 @@
 /**
- * 旧站遗留脚本：翻译、赞助表、水滴换肤、动态演示图、「加载图片」按钮。
+ * 旧站遗留脚本：翻译、赞助表、主题换肤、动态演示图、「加载图片」按钮。
  * 文档 Layout 挂载时 bootLegacy() 拉 public/static 里的 js；切页走 onDocPageChange。
  */
 import { attachZoomImage } from './image-zoom.ts'
@@ -87,6 +87,7 @@ export async function bootLegacy() {
   loadCss('/static/water-change-theme/water-change-theme.css')
   bindShowImg()
   await loadScript('/static/jquery.min.js')
+  await loadScript('/static/water-change-theme/water-change-theme.js')
   await loadScript('/static/layer-v3.1.1/layer.js')
   await loadScript('/static/all-version-common.js')
   initVersion()
@@ -99,8 +100,6 @@ export async function bootLegacy() {
   }
   await loadScript('/static/donate/donate-list.js')
   await loadScript('/static/donate/donate-fun.js')
-  await loadScript('/static/water-change-theme/gsap-3.12.2.min.js')
-  await loadScript('/static/water-change-theme/water-change-theme.js')
   await loadScript('/a/star-guide/star-guide.js')
   await loadScript('/a/g-star-zxysj/g-star-zxysj.js')
   bindDonate()

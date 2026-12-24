@@ -11,6 +11,24 @@
   color: #222;
 }
 
+/* 首屏先把主题抽屉藏到右侧，避免晚到的样式把它从半开位置滑回去 */
+.st-theme-drawer-root {
+  pointer-events: none;
+}
+
+.st-theme-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 268px;
+  height: 100%;
+  transform: translateX(100%);
+}
+
+.st-theme-drawer-root.open .st-theme-drawer {
+  transform: translateX(0);
+}
+
 .st-body {
   flex: 1;
   position: relative;

@@ -1,7 +1,7 @@
 <!--
-  文档顶栏：Logo、版本下拉、翻译、搜索、主题色板、导航（数据在 ../nav.ts）。
+  文档顶栏：Logo、版本下拉、翻译、搜索、主题按钮、导航（数据在 ../nav.ts）。
   「首页」「博客」必须整页跳（goStatic），不能走 VitePress SPA，否则会套上文档壳。
-  版本下拉、翻译、换肤的实际逻辑在 legacy.ts 里拉的旧站 JS，这里只留 DOM 挂点。
+  版本下拉、翻译的实际逻辑在 legacy.ts 里拉的旧站 JS；主题抽屉在 ThemeDrawer.vue。
 -->
 <template>
   <header class="doc-header">
@@ -19,29 +19,9 @@
       <div class="sear-box p-none nav-t4" tabindex="-1">
         <VPNavBarSearch />
       </div>
-      <div class="zk-box">
-        <a class="wzi" href="javascript:;">
-          <img class="theme-btn" src="/static/icon/theme.svg" alt="主题" />
-        </a>
-        <div class="zk-context theme-box">
-          <div>
-            <div style="height: 5px;"></div>
-            <span
-              v-for="item in lightColors"
-              :key="item.color"
-              :style="{ backgroundColor: item.color }"
-              :title="item.title"
-            ></span>
-            <span
-              v-for="item in darkThemes"
-              :key="item.id"
-              :style="{ backgroundColor: item.color }"
-              :data-st-dark="item.id"
-              :title="item.title"
-            ></span>
-          </div>
-        </div>
-      </div>
+      <button type="button" class="theme-trigger" aria-label="主题设置" @click="emit('openTheme')">
+        <img class="theme-btn" src="/static/icon/theme.svg" alt="" />
+      </button>
       <template v-for="item in nav" :key="item.text">
         <div v-if="item.items" class="zk-box" :class="{ 'nav-t3': item.hideOnNarrow, 'nav-t2': !item.hideOnNarrow && item.text === '相关资源' }">
           <a class="wzi" href="javascript:;" :class="{ 'nav-active': isDropdownActive(item.items) }">
@@ -106,6 +86,7 @@ import { nav } from '../nav.ts'
 import { isActivePath, isDocsSection, isExternalLink, normalizePath } from '../paths.ts'
 
 const route = useRoute()
+const emit = defineEmits<{ openTheme: [] }>()
 
 function attrs(link: string, external?: boolean) {
   const isExt = external || isExternalLink(link)
@@ -143,25 +124,4 @@ function isItemActive(link: string, external?: boolean) {
   }
   return navMatches(link, external)
 }
-
-const lightColors = [
-  { color: '#FFFFFF', title: '纯白' },
-  { color: '#f5f5f5', title: '浅灰' },
-  { color: '#f5e5f5', title: '淡粉' },
-  { color: '#F1FAFA', title: '薄荷白' },
-  { color: '#f5f5d5', title: '奶油黄' },
-  { color: '#E8E8FF', title: '淡紫' },
-  { color: '#f0f9eb', title: '浅绿' },
-  { color: '#d5f5f5', title: '浅青' },
-  { color: '#ebe5dd', title: '暖米' },
-  { color: '#e8f4ff', title: '浅蓝' }
-]
-
-const darkThemes = [
-  { color: '#1e1e1e', id: 'vscode-dark', title: 'VS Code Dark+' },
-  { color: '#2b2b2b', id: 'darcula', title: 'JetBrains Darcula' },
-  { color: '#282c34', id: 'one-dark', title: 'Atom One Dark' },
-  { color: '#282a36', id: 'dracula', title: 'Dracula' },
-  { color: '#1a1b26', id: 'tokyo-night', title: 'Tokyo Night' }
-]
 </script>

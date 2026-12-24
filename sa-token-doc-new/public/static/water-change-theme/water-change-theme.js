@@ -39,97 +39,163 @@ function setDarkTheme(themeId) {
 	console.log('---- 暗色主题设定为：', theme.name);
 }
 
-// 绑定修改背景色 / 暗色主题
-$('.theme-box').on('click', 'span', function() {
-	const darkId = this.getAttribute('data-st-dark');
-	const rect = this.getBoundingClientRect();
-	const x = rect.left + rect.width / 2;
-	const y = rect.top + rect.height / 2;
+function prefersReducedMotion() {
+	return typeof window.matchMedia === 'function'
+		&& window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 
+// CSS 过渡切换：直接改颜色，渐变交给 CSS transition
+function switchThemeByCss(update) {
+	document.body.classList.add('st-theme-ready');
+	update();
+	syncSwatchActive();
+}
+
+// JS 整页快照切换：View Transition 交叉淡入
+function switchThemeByView(update) {
+	if (prefersReducedMotion() || typeof document.startViewTransition !== 'function') {
+		update();
+		syncSwatchActive();
+		return;
+	}
+	const root = document.documentElement;
+	root.classList.add('st-theme-switching');
+	const clearCursor = function() {
+		root.classList.remove('st-theme-switching');
+		releaseSwatchHover();
+	};
+	try {
+		const transition = document.startViewTransition(function() {
+			update();
+			syncSwatchActive();
+		});
+		if (transition && transition.finished) {
+			transition.finished.then(clearCursor, clearCursor);
+		} else {
+			clearCursor();
+		}
+		if (transition && transition.updateCallbackDone && typeof transition.updateCallbackDone.catch === 'function') {
+			transition.updateCallbackDone.catch(function() {});
+		}
+	} catch (e) {
+		clearCursor();
+		update();
+		syncSwatchActive();
+	}
+}
+
+// 当前走 JS 整页快照；改成 switchThemeByCss 即切到 CSS 过渡
+function switchTheme(update) {
+	switchThemeByView(update);
+}
+
+function applyLight(bgColor) {
+	document.body.removeAttribute('data-st-theme');
+	setBg(bgColor);
+	localStorage.setItem(ST_THEME_MODE_KEY, 'light');
+	localStorage.removeItem(ST_DARK_ID_KEY);
+	localStorage.setItem(ST_BG_COLOR_KEY, bgColor);
+}
+
+function applyDark(themeId) {
+	setDarkTheme(themeId);
+	localStorage.setItem(ST_THEME_MODE_KEY, 'dark');
+	localStorage.setItem(ST_DARK_ID_KEY, themeId);
+}
+
+function normalizeColor(color) {
+	if (!color) {
+		return '';
+	}
+	const probe = document.createElement('span');
+	probe.style.color = color;
+	document.body.appendChild(probe);
+	const rgb = getComputedStyle(probe).color;
+	document.body.removeChild(probe);
+	return rgb;
+}
+
+function syncSwatchActive() {
+	const swatches = document.querySelectorAll('.st-theme-swatch');
+	if (!swatches.length) {
+		return;
+	}
+	const darkId = document.body.getAttribute('data-st-theme');
+	const currentLight = normalizeColor(
+		localStorage.getItem(ST_BG_COLOR_KEY) || document.body.style.backgroundColor || '#FFFFFF'
+	);
+	for (let i = 0; i < swatches.length; i++) {
+		const el = swatches[i];
+		const id = el.getAttribute('data-st-dark');
+		let active = false;
+		if (darkId) {
+			active = id === darkId;
+		} else if (!id) {
+			const light = el.getAttribute('data-st-light') || el.style.backgroundColor;
+			active = normalizeColor(light) === currentLight;
+		}
+		el.classList.toggle('is-active', active);
+		el.setAttribute('aria-pressed', active ? 'true' : 'false');
+	}
+}
+
+let lastPointerX = 0;
+let lastPointerY = 0;
+
+document.addEventListener('pointermove', function(e) {
+	lastPointerX = e.clientX;
+	lastPointerY = e.clientY;
+}, true);
+
+document.addEventListener('pointerdown', function(e) {
+	lastPointerX = e.clientX;
+	lastPointerY = e.clientY;
+}, true);
+
+function releaseSwatchHover() {
+	const hovered = document.querySelector('.st-theme-swatch.is-hover');
+	if (!hovered) {
+		return;
+	}
+	const hit = document.elementFromPoint(lastPointerX, lastPointerY);
+	if (!hit || !hovered.contains(hit)) {
+		hovered.classList.remove('is-hover');
+	}
+}
+
+// 整页快照会丢掉 :hover，用 class 把悬停底色和气泡留住
+$(document).on('mouseenter', '.st-theme-swatch', function() {
+	$('.st-theme-swatch.is-hover').removeClass('is-hover');
+	this.classList.add('is-hover');
+});
+
+$(document).on('mouseleave', '.st-theme-swatch', function() {
+	if (document.documentElement.classList.contains('st-theme-switching')) {
+		return;
+	}
+	this.classList.remove('is-hover');
+});
+
+// 绑定修改背景色 / 暗色主题
+$(document).on('click', '.st-theme-swatch', function() {
+	const darkId = this.getAttribute('data-st-dark');
 	if (darkId) {
 		const theme = getDarkTheme(darkId);
 		if (!theme) {
 			return;
 		}
-		createWaterDrop(x - 7, y + 5, theme.color, function() {
-			setDarkTheme(theme.id);
+		switchTheme(function() {
+			applyDark(theme.id);
 		});
-		localStorage.setItem(ST_THEME_MODE_KEY, 'dark');
-		localStorage.setItem(ST_DARK_ID_KEY, theme.id);
 		return;
 	}
 
-	// 浅色：只改背景
-	const bgColor = this.style.backgroundColor;
-	createWaterDrop(x - 7, y + 5, bgColor, function() {
-		document.body.removeAttribute('data-st-theme');
-		setBg(bgColor);
+	const colorEl = this.querySelector('.st-theme-swatch-color');
+	const bgColor = this.getAttribute('data-st-light') || (colorEl && colorEl.style.backgroundColor) || this.style.backgroundColor;
+	switchTheme(function() {
+		applyLight(bgColor);
 	});
-	localStorage.setItem(ST_THEME_MODE_KEY, 'light');
-	localStorage.removeItem(ST_DARK_ID_KEY);
-	localStorage.setItem(ST_BG_COLOR_KEY, bgColor);
 });
-
-// 创建水滴动画（onDone：扩散结束后的回调）
-function createWaterDrop(x, y, color, onDone) {
-	const waterDrop = document.createElement('div');
-	waterDrop.className = 'water-drop';
-	waterDrop.style.backgroundColor = color;
-	waterDrop.style.left = `${x}px`;
-	waterDrop.style.top = `${y}px`;
-
-	document.body.appendChild(waterDrop);
-
-	const viewportHeight = window.innerHeight;
-
-	gsap.to(waterDrop, {
-		top: viewportHeight - 30,
-		duration: 1.5,
-		ease: "power2.in",
-		onComplete: function() {
-			document.body.removeChild(waterDrop);
-			createColorWave(x, viewportHeight, color, onDone);
-		}
-	});
-}
-
-
-// 创建颜色扩散效果
-function createColorWave(x, y, color, onDone) {
-	const colorWave = document.createElement('div');
-	colorWave.className = 'color-wave';
-	colorWave.style.backgroundColor = color;
-
-	const maxDistance = Math.sqrt(
-		Math.pow(Math.max(x, window.innerWidth - x), 2) +
-		Math.pow(Math.max(y, window.innerHeight - y), 2)
-	);
-
-	colorWave.style.width = `${maxDistance * 2}px`;
-	colorWave.style.height = `${maxDistance * 2}px`;
-	colorWave.style.left = `${x - maxDistance}px`;
-	colorWave.style.top = `${y - maxDistance}px`;
-
-	document.body.appendChild(colorWave);
-
-	gsap.to(colorWave, {
-		scale: 1,
-		duration: 1.2,
-		ease: "power2.out",
-		onComplete: function() {
-			if (typeof onDone === 'function') {
-				onDone();
-			} else {
-				setBg(color);
-			}
-
-			setTimeout(() => {
-				document.body.removeChild(colorWave);
-			}, 500);
-		}
-	});
-}
-
 
 // 读取上次记录
 (function restoreTheme() {
@@ -138,15 +204,15 @@ function createColorWave(x, y, color, onDone) {
 		const darkId = localStorage.getItem(ST_DARK_ID_KEY);
 		if (getDarkTheme(darkId)) {
 			setDarkTheme(darkId);
-			return;
+		}
+	} else {
+		const bgColor = localStorage.getItem(ST_BG_COLOR_KEY);
+		if (bgColor) {
+			document.body.removeAttribute('data-st-theme');
+			setBg(bgColor);
 		}
 	}
-
-	const bgColor = localStorage.getItem(ST_BG_COLOR_KEY);
-	if (bgColor) {
-		document.body.removeAttribute('data-st-theme');
-		setBg(bgColor);
-	}
+	syncSwatchActive();
 })();
 
 // 设置背景颜色（浅色模式）

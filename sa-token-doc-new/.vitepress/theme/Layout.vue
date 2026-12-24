@@ -4,7 +4,8 @@
 -->
 <template>
   <div class="st-shell main-box" :class="{ 'sidebar-open': sidebarOpen, 'sidebar-ready': sidebarReady }">
-    <SiteHeader />
+    <SiteHeader @open-theme="themeDrawerOpen = true" />
+    <ThemeDrawer :open="themeDrawerOpen" @close="themeDrawerOpen = false" />
     <div v-if="page.isNotFound" class="st-404">
       <p class="st-404__kicker">这里是 Sa-Token 文档</p>
       <h1>访问的页面不存在</h1>
@@ -49,6 +50,7 @@ import AdBanner from './components/AdBanner.vue'
 import DocPrevNext from './components/DocPrevNext.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import SiteHeader from './components/SiteHeader.vue'
+import ThemeDrawer from './components/ThemeDrawer.vue'
 import SiteOutline from './components/SiteOutline.vue'
 import SiteSidebar from './components/SiteSidebar.vue'
 import { bindDocImageZoom } from './image-zoom.ts'
@@ -59,6 +61,7 @@ const { page } = useData()
 const route = useRoute()
 const sidebarOpen = ref(true)
 const sidebarReady = ref(false)
+const themeDrawerOpen = ref(false)
 /** 框架介绍页不插正文顶广告，和旧站一致 */
 const isIntro = computed(() => {
   const p = route.path.replace(/\.html$/, '')

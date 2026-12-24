@@ -192,6 +192,17 @@ body[data-st-theme] .vp-doc .custom-block .custom-block-title::before {
   top: -1px !important;
   margin-right: 5px !important;
 }
+.doc-header .theme-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  line-height: 60px;
+}
 .doc-header .theme-btn {
   display: inline-block !important;
   width: 25px !important;
