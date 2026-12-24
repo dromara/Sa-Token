@@ -202,6 +202,10 @@ public class SaAloneRedisInject implements EnvironmentAware{
 			if(lettuce.getShutdownTimeout() != null) {
 				builder.shutdownTimeout(lettuce.getShutdownTimeout());
 			}
+			// ssl：Redis 服务端只开 tls-port 时必须开启，默认关闭，不影响原有的明文连接
+			if(environment.getProperty(ALONE_PREFIX + ".ssl.enabled", Boolean.class, false)) {
+				builder.useSsl();
+			}
 			// 创建Factory对象
 			LettuceClientConfiguration clientConfig = builder.poolConfig(poolConfig).build();
 			LettuceConnectionFactory factory = new LettuceConnectionFactory(redisAloneConfig, clientConfig);

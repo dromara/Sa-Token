@@ -23,6 +23,7 @@ import cn.dev33.satoken.test.redis.JedisMockRedisSupport;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
+import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
 import org.springframework.mock.env.MockEnvironment;
 
 import java.io.IOException;
@@ -201,6 +202,43 @@ public class SaAloneRedisInjectPatternTest {
 	@Test
 	void getSaAloneRedisConfig_shouldReturnNewProperties() {
 		Assertions.assertNotNull(new SaAloneRedisInject(new SaTokenDaoDefaultImpl(), new MockEnvironment()).getSaAloneRedisConfig());
+	}
+
+	/** 配了 sa-token.alone-redis.ssl.enabled=true 时，独立 Redis 的 Lettuce 客户端应该开启 SSL */
+	@Test
+	void init_shouldUseSslWhenSslEnabled() throws IOException {
+		RedisServer server = JedisMockRedisSupport.startServer();
+		try {
+			SaTokenDaoForRedisTemplate dao = new SaTokenDaoForRedisTemplate();
+			MockEnvironment env = baseEnv();
+			env.setProperty("sa-token.alone-redis.port", String.valueOf(server.getBindPort()));
+			env.setProperty("sa-token.alone-redis.ssl.enabled", "true");
+			new SaAloneRedisInject(dao, env).init();
+
+			Assertions.assertTrue(dao.isInit);
+			LettuceConnectionFactory factory = (LettuceConnectionFactory) dao.stringRedisTemplate.getConnectionFactory();
+			Assertions.assertTrue(factory.isUseSsl());
+		} finally {
+			JedisMockRedisSupport.stopServer(server);
+		}
+	}
+
+	/** 没配 ssl 时应该保持原有明文连接 */
+	@Test
+	void init_shouldNotUseSslByDefault() throws IOException {
+		RedisServer server = JedisMockRedisSupport.startServer();
+		try {
+			SaTokenDaoForRedisTemplate dao = new SaTokenDaoForRedisTemplate();
+			MockEnvironment env = baseEnv();
+			env.setProperty("sa-token.alone-redis.port", String.valueOf(server.getBindPort()));
+			new SaAloneRedisInject(dao, env).init();
+
+			Assertions.assertTrue(dao.isInit);
+			LettuceConnectionFactory factory = (LettuceConnectionFactory) dao.stringRedisTemplate.getConnectionFactory();
+			Assertions.assertFalse(factory.isUseSsl());
+		} finally {
+			JedisMockRedisSupport.stopServer(server);
+		}
 	}
 
 	/** 填一份能绑定成功、超时尽量短的独立 Redis 配置 */
