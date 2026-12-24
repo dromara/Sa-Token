@@ -25,10 +25,15 @@ import cn.dev33.satoken.oauth2.data.model.RefreshTokenModel;
 import cn.dev33.satoken.oauth2.data.model.loader.SaClientModel;
 import cn.dev33.satoken.oauth2.error.SaOAuth2ErrorCode;
 import cn.dev33.satoken.oauth2.exception.*;
+import cn.dev33.satoken.oauth2.consts.SaOAuth2Consts;
+import cn.dev33.satoken.oauth2.strategy.SaOAuth2Strategy;
+import cn.dev33.satoken.oauth2.consts.SaOAuth2Consts.TokenType;
 import cn.dev33.satoken.strategy.SaStrategy;
 import cn.dev33.satoken.util.SaFoxUtil;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Sa-Token-OAuth2 模块 代码实现
@@ -797,6 +802,122 @@ public class SaOAuth2Template {
 	 */
 	public List<String> getLowerScopeList() {
 		return SaOAuth2Manager.getDataLoader().getLowerScopeList();
+	}
+
+	// ----------------- Token Introspection (RFC 7662) 相关 -----------------
+
+	/**
+	 * 令牌内省：根据 tokenTypeHint 或默认顺序查找三种令牌，构建 RFC 7662 格式响应
+	 *
+	 * @param token 待内省的令牌值
+	 * @param tokenTypeHint 令牌类型提示：access_token / refresh_token / client_token
+	 * @param authClientId 当前认证的 clientId
+	 * @return RFC 7662 格式 Map，无效或不允许内省时返回 active=false
+	 */
+	public Map<String, Object> introspectToken(String token, String tokenTypeHint, String authClientId) {
+		Map<String, Object> inactive = new LinkedHashMap<>();
+		inactive.put("active", false);
+
+		AccessTokenModel at = findAccessToken(token, tokenTypeHint);
+		if(at != null && SaOAuth2Strategy.instance.introspectPermissionCheck.apply(at.clientId, authClientId)) {
+			return buildAccessTokenIntrospectClaims(at);
+		}
+		RefreshTokenModel rt = findRefreshToken(token, tokenTypeHint);
+		if(rt != null && SaOAuth2Strategy.instance.introspectPermissionCheck.apply(rt.clientId, authClientId)) {
+			return buildRefreshTokenIntrospectClaims(rt);
+		}
+		ClientTokenModel ct = findClientToken(token, tokenTypeHint);
+		if(ct != null && SaOAuth2Strategy.instance.introspectPermissionCheck.apply(ct.clientId, authClientId)) {
+			return buildClientTokenIntrospectClaims(ct);
+		}
+		return inactive;
+	}
+
+	/**
+	 * 根据 hint 查找 Access-Token
+	 */
+	protected AccessTokenModel findAccessToken(String token, String tokenTypeHint) {
+		if(SaFoxUtil.isNotEmpty(tokenTypeHint) && !SaOAuth2Consts.Param.access_token.equals(tokenTypeHint)) {
+			return null;
+		}
+		return getAccessToken(token);
+	}
+
+	/**
+	 * 根据 hint 查找 Refresh-Token
+	 */
+	protected RefreshTokenModel findRefreshToken(String token, String tokenTypeHint) {
+		if(SaFoxUtil.isNotEmpty(tokenTypeHint) && !SaOAuth2Consts.Param.refresh_token.equals(tokenTypeHint)) {
+			return null;
+		}
+		return getRefreshToken(token);
+	}
+
+	/**
+	 * 根据 hint 查找 Client-Token
+	 */
+	protected ClientTokenModel findClientToken(String token, String tokenTypeHint) {
+		if(SaFoxUtil.isNotEmpty(tokenTypeHint) && !SaOAuth2Consts.Param.client_token.equals(tokenTypeHint)) {
+			return null;
+		}
+		return getClientToken(token);
+	}
+
+	/**
+	 * 构建 Access-Token 内省声明
+	 */
+	protected Map<String, Object> buildAccessTokenIntrospectClaims(AccessTokenModel at) {
+		Map<String, Object> map = new LinkedHashMap<>();
+		map.put("active", true);
+		map.put("token_type", TokenType.Bearer);
+		map.put("scope", SaOAuth2Manager.getDataConverter().convertScopeListToString(at.scopes));
+		map.put("client_id", at.clientId);
+		map.put("sub", String.valueOf(at.loginId));
+		map.put("iat", toUnixTimestamp(at.createTime));
+		map.put("exp", toUnixTimestamp(at.expiresTime));
+		if(at.extraData != null && !at.extraData.isEmpty()) {
+			map.putAll(at.extraData);
+		}
+		return map;
+	}
+
+	/**
+	 * 构建 Refresh-Token 内省声明
+	 */
+	protected Map<String, Object> buildRefreshTokenIntrospectClaims(RefreshTokenModel rt) {
+		Map<String, Object> map = new LinkedHashMap<>();
+		map.put("active", true);
+		map.put("token_type", TokenType.Bearer);
+		map.put("scope", SaOAuth2Manager.getDataConverter().convertScopeListToString(rt.scopes));
+		map.put("client_id", rt.clientId);
+		map.put("sub", String.valueOf(rt.loginId));
+		map.put("iat", toUnixTimestamp(rt.createTime));
+		map.put("exp", toUnixTimestamp(rt.expiresTime));
+		return map;
+	}
+
+	/**
+	 * 构建 Client-Token 内省声明
+	 */
+	protected Map<String, Object> buildClientTokenIntrospectClaims(ClientTokenModel ct) {
+		Map<String, Object> map = new LinkedHashMap<>();
+		map.put("active", true);
+		map.put("token_type", TokenType.Bearer);
+		map.put("scope", SaOAuth2Manager.getDataConverter().convertScopeListToString(ct.scopes));
+		map.put("client_id", ct.clientId);
+		map.put("iat", toUnixTimestamp(ct.createTime));
+		map.put("exp", toUnixTimestamp(ct.expiresTime));
+		if(ct.extraData != null && !ct.extraData.isEmpty()) {
+			map.putAll(ct.extraData);
+		}
+		return map;
+	}
+
+	/**
+	 * 13 位毫秒时间戳 → 10 位秒级时间戳
+	 */
+	protected long toUnixTimestamp(long millisTimestamp) {
+		return millisTimestamp / 1000;
 	}
 
 }

@@ -40,6 +40,7 @@ import cn.dev33.satoken.router.SaHttpMethod;
 import cn.dev33.satoken.util.SaResult;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Sa-Token OAuth2 请求处理器
@@ -83,6 +84,11 @@ public class SaOAuth2ServerProcessor {
 		// 回收 Access-Token
 		if(req.isPath(Api.revoke)) {
 			return revoke();
+		}
+
+		// Token Introspection（RFC 7662）
+		if(req.isPath(Api.introspect)) {
+			return introspect();
 		}
 
 		// doLogin 登录接口
@@ -220,6 +226,30 @@ public class SaOAuth2ServerProcessor {
 
 		// 返回
 		return SaOAuth2Manager.getDataResolver().buildRevokeTokenReturnValue();
+	}
+
+	/**
+	 * 令牌内省（RFC 7662）
+	 * @return RFC 7662 格式 Map
+	 */
+	public Object introspect() {
+		// 获取变量
+		SaRequest req = SaHolder.getRequest();
+
+		// 此请求只允许 POST 方式
+		if(!req.isMethod(SaHttpMethod.POST)) {
+			throw new SaOAuth2Exception("无效请求方式：" + req.getMethod()).setCode(SaOAuth2ErrorCode.CODE_30151);
+		}
+
+		// 校验 Client 凭证（自动兼容 form 参数与 Basic Authorization）
+		SaOAuth2Template oauth2Template = SaOAuth2Manager.getTemplate();
+		ClientIdAndSecretModel clientIdAndSecret = SaOAuth2Manager.getDataResolver().readClientIdAndSecret(req);
+		SaClientModel clientModel = oauth2Template.checkClientSecret(clientIdAndSecret.clientId, clientIdAndSecret.clientSecret);
+
+		// 获取参数并执行内省
+		String token = req.getParamNotNull(Param.token);
+		String tokenTypeHint = req.getParam(Param.token_type_hint);
+		return oauth2Template.introspectToken(token, tokenTypeHint, clientModel.getClientId());
 	}
 
 	/**
