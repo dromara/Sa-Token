@@ -19,6 +19,8 @@ import cn.dev33.satoken.SaManager;
 import cn.dev33.satoken.config.SaCookieConfig;
 import cn.dev33.satoken.config.SaTokenConfig;
 import cn.dev33.satoken.context.SaHolder;
+import cn.dev33.satoken.context.SaTokenContext;
+import cn.dev33.satoken.context.mock.SaStorageForMock;
 import cn.dev33.satoken.context.model.SaCookie;
 import cn.dev33.satoken.context.model.SaRequest;
 import cn.dev33.satoken.context.model.SaResponse;
@@ -237,8 +239,10 @@ public class StpLogic {
 			storage.set(splicingKeyJustCreatedSave(), tokenPrefix + SaTokenConsts.TOKEN_CONNECTOR_CHAT + tokenValue);
 		}
 
-		// 3、以无前缀的方式再写入一次
-		storage.set(SaTokenConsts.JUST_CREATED_NOT_PREFIX, tokenValue);
+		// 3、保留 RPC 使用的无前缀值。Mock 中非默认账号通过 getTokenValue() 去前缀，不覆盖共享键
+		if(!(storage instanceof SaStorageForMock) || StpUtil.TYPE.equals(loginType)) {
+			storage.set(SaTokenConsts.JUST_CREATED_NOT_PREFIX, tokenValue);
+		}
 	}
 
 	/**
@@ -354,8 +358,9 @@ public class StpLogic {
 		String tokenValue = null;
 
 		// 1. 先尝试从 Storage 存储器里读取
-		if(storage.get(splicingKeyJustCreatedSave()) != null) {
-			tokenValue = String.valueOf(storage.get(splicingKeyJustCreatedSave()));
+		Object storedToken = storage.get(splicingKeyJustCreatedSave());
+		if(storedToken != null) {
+			tokenValue = String.valueOf(storedToken);
 		}
 		// 2. 再尝试从 请求体 里面读取
 		if(SaFoxUtil.isEmpty(tokenValue) && config.getIsReadBody()){
@@ -3114,12 +3119,25 @@ public class StpLogic {
 
 	/**
 	 * 如果 token 为本次请求新创建的，则以此字符串为 key 存储在当前 request 中
+	 * 非默认账号在 Mock 上下文中按账号类型隔离，请在当前上下文内取 key。
 	 *
 	 * @return key
 	 */
 	public String splicingKeyJustCreatedSave() {
-		//		return SaTokenConsts.JUST_CREATED_SAVE_KEY + loginType;
-		return SaTokenConsts.JUST_CREATED;
+		if(StpUtil.TYPE.equals(loginType)) {
+			return SaTokenConsts.JUST_CREATED;
+		}
+		SaTokenContext context = SaHolder.getContext();
+		try {
+			if(!context.isValid()) {
+				return SaTokenConsts.JUST_CREATED;
+			}
+		} catch (SaTokenContextException e) {
+			// 缺省处理器的 isValid() 抛出异常，请求外仍可取原 key
+			return SaTokenConsts.JUST_CREATED;
+		}
+		return context.getStorage() instanceof SaStorageForMock
+				? SaTokenConsts.JUST_CREATED + ":" + loginType : SaTokenConsts.JUST_CREATED;
 	}
 
 	/**
