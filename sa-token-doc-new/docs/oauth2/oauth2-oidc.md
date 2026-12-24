@@ -67,6 +67,14 @@ public class SaOAuth2DataLoaderImpl implements SaOAuth2DataLoader {
 sa-token:
 	# jwt秘钥 
 	jwt-secret-key: asdasdasifhueuiwyurfewbfjsdafjk
+
+	# 开启 OIDC Discovery / JWKS 端点
+	oidc:
+		discovery-enabled: true
+		id-token-signing-alg: HS256
+		rs256-private-key: ${OIDC_RS256_PRIVATE_KEY}
+		rs256-public-key: ${OIDC_RS256_PUBLIC_KEY}
+		rs256-key-id: oauth2-rs256-1
 ```
 
 == properties 风格
@@ -74,12 +82,24 @@ sa-token:
 ``` properties
 # jwt秘钥 
 sa-token.jwt-secret-key: asdasdasifhueuiwyurfewbfjsdafjk
+
+# OIDC id_token 签名算法与 RS256 密钥
+sa-token.oauth2-server.oidc.id-token-signing-alg: HS256
+sa-token.oauth2-server.oidc.rs256-private-key: 
+sa-token.oauth2-server.oidc.rs256-public-key: 
+sa-token.oauth2-server.oidc.rs256-key-id: oauth2-rs256-1
 ```
 
 :::
 
 
 注：为了安全起见请不要直接复制官网示例这个字符串（随便按几个字符就好了）
+
+### RS256 支持
+
+将 `id-token-signing-alg` 配置为 `RS256`，并配置 PKCS#8 私钥与 X.509 公钥（Base64 编码，可包含换行）。框架会使用私钥签发 `id_token`，Discovery 会声明 `RS256`，JWKS 会输出 RSA 公钥。
+
+`rs256-key-id` 用于稳定标识当前公钥；轮换密钥时保持旧 `kid` 可查询，再切换新 `kid`，避免客户端验证失败。
 
 
 

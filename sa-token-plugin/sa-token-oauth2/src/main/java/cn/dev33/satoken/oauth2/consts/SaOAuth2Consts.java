@@ -35,6 +35,8 @@ public class SaOAuth2Consts {
 		public static String client_token = "/oauth2/client_token";
 		public static String doLogin = "/oauth2/doLogin";
 		public static String doConfirm = "/oauth2/doConfirm";
+		public static String openid_configuration = "/.well-known/openid-configuration";
+		public static String jwks = "/oauth2/jwks.json";
 	}
 	
 	/**
@@ -61,6 +63,9 @@ public class SaOAuth2Consts {
 		public static String build_redirect_uri = "build_redirect_uri";
 		public static String Authorization = "Authorization";
 		public static String nonce = "nonce";
+		public static String code_challenge = "code_challenge";
+		public static String code_challenge_method = "code_challenge_method";
+		public static String code_verifier = "code_verifier";
 	}
 
 	/**
@@ -69,6 +74,52 @@ public class SaOAuth2Consts {
 	public static final class ResponseType {
 		public static String code = "code";
 		public static String token = "token";
+	}
+
+	/**
+	 * OIDC Discovery 固定元数据
+	 */
+	public static final class OidcDiscovery {
+		public static String subject_type = "public";
+		public static String id_token_signing_alg_hs256 = "HS256";
+		public static String id_token_signing_alg_rs256 = "RS256";
+	}
+
+	/**
+	 * PKCE：code_challenge_method 允许值
+	 */
+	public static final class CodeChallengeMethod {
+		public static String plain = "plain";
+		public static String S256 = "S256";
+	}
+
+	/**
+	 * OIDC 支持的 id_token 签名算法
+	 */
+	public static final class IdTokenSigningAlg {
+		public static String HS256 = "HS256";
+		public static String RS256 = "RS256";
+	}
+
+	/**
+	 * JWK 支持的密钥类型
+	 */
+	public static final class JwkKeyType {
+		public static String RSA = "RSA";
+	}
+
+	/**
+	 * JWK 支持的签名算法
+	 */
+	public static final class JwkSigningAlg {
+		public static String RS256 = "RS256";
+	}
+
+	/**
+	 * JWK 公钥使用方式
+	 */
+	public static final class JwkPublicKeyUse {
+		public static String SIG = "sig";
 	}
 
 	/**

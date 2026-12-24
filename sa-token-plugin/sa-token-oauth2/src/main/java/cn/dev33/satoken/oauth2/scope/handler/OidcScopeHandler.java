@@ -17,9 +17,6 @@ package cn.dev33.satoken.oauth2.scope.handler;
 
 import cn.dev33.satoken.context.SaHolder;
 import cn.dev33.satoken.context.model.SaRequest;
-import cn.dev33.satoken.jwt.SaJwtUtil;
-import cn.dev33.satoken.jwt.error.SaJwtErrorCode;
-import cn.dev33.satoken.jwt.exception.SaJwtException;
 import cn.dev33.satoken.oauth2.SaOAuth2Manager;
 import cn.dev33.satoken.oauth2.consts.SaOAuth2Consts;
 import cn.dev33.satoken.oauth2.data.model.AccessTokenModel;
@@ -28,6 +25,7 @@ import cn.dev33.satoken.oauth2.data.model.oidc.IdTokenModel;
 import cn.dev33.satoken.oauth2.data.model.request.ClientIdAndSecretModel;
 import cn.dev33.satoken.oauth2.exception.SaOAuth2Exception;
 import cn.dev33.satoken.oauth2.scope.CommonScope;
+import cn.dev33.satoken.oauth2.sign.OAuth2IdTokenSigner;
 import cn.dev33.satoken.sign.SaSignManager;
 import cn.dev33.satoken.util.SaFoxUtil;
 
@@ -175,9 +173,7 @@ public class OidcScopeHandler implements SaOAuth2ScopeHandlerInterface {
      */
     public String generateJwtIdToken(IdTokenModel idToken) {
         Map<String, Object> dataMap = convertIdTokenToMap(idToken);
-        String keyt = SaOAuth2Manager.getStpLogic().getConfigOrGlobal().getJwtSecretKey();
-        SaJwtException.throwByNull(keyt, "请配置jwt秘钥", SaJwtErrorCode.CODE_30205);
-        return SaJwtUtil.createToken(dataMap, keyt);
+        return OAuth2IdTokenSigner.instance.sign(dataMap);
     }
 
 }
