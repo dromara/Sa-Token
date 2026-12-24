@@ -4,7 +4,7 @@
 -->
 <template>
   <div class="st-shell main-box" :class="{ 'sidebar-open': sidebarOpen, 'sidebar-ready': sidebarReady }">
-    <SiteHeader @open-theme="themeDrawerOpen = true" />
+    <SiteHeader @open-theme="themeDrawerOpen = !themeDrawerOpen" />
     <ThemeDrawer :open="themeDrawerOpen" @close="themeDrawerOpen = false" />
     <div v-if="page.isNotFound" class="st-404">
       <p class="st-404__kicker">这里是 Sa-Token 文档</p>

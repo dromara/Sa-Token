@@ -20,6 +20,7 @@ import { skipBigFileMetaFromBuild } from './skip-big-file-meta.ts'
 import { serveStaticHome } from './static-home.ts'
 import { SA_TOKEN_VERSION } from './version.ts'
 import docsifyDark from './shiki-docsify-dark.ts'
+import docsifyLight from './shiki-docsify-light.ts'
 import { generateBlogCategoryPages } from './blog-category-pages.ts'
 import { writeLegacyDocHtml } from './legacy-doc.ts'
 import { mergeSitemapFiles } from './merge-sitemap.ts'
@@ -146,7 +147,7 @@ export default defineConfig({
       'script',
       {},
       // 直开带 hash 的文档时先摘掉 hash，交给 hash-scroll.ts 从页顶滚过去，避免浏览器先钉死再抖
-      `if(location.hash&&location.hash!=='#'){window.__ST_PENDING_HASH__=location.hash;if('scrollRestoration'in history)history.scrollRestoration='manual';history.replaceState(history.state||{},'',location.pathname+location.search)}`
+      `if(location.hash&&location.hash!=='#'){window.__ST_PENDING_HASH__=location.hash;if('scrollRestoration'in history)history.scrollRestoration='manual';history.replaceState(history.state||{},'',location.pathname+location.search)}try{document.documentElement.setAttribute('data-st-code-theme',localStorage.getItem('st-code-theme')==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-st-code-theme','dark')}`
     ],
     ['link', { rel: 'icon', href: '/favicon.ico' }],
     ['link', { rel: 'stylesheet', href: '/static/doc.css' }],
@@ -179,8 +180,9 @@ export default defineConfig({
   markdown: {
     // 代码块左侧显示行号（对齐旧站 code-line-box）
     lineNumbers: true,
-    // 围栏暗底 + 旧站 Prism 前景色（字符串用主题绿 #42b983），主题定义在 shiki-docsify-dark.ts
-    theme: docsifyDark,
+    // 双主题：暗色保持旧站 Prism 配色，亮色见 shiki-docsify-light.ts
+    // 页面用 data-st-code-theme 切换
+    theme: { light: docsifyLight, dark: docsifyDark },
     // md 里 ```gradle / ```cmd / ```url 这些语言名 Shiki 不认，映射到它有的高亮器
     languageAlias: {
       gradle: 'groovy',

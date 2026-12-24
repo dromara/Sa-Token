@@ -10,6 +10,7 @@ const ST_DARK_THEMES = [
 const ST_THEME_MODE_KEY = 'st-theme-mode';
 const ST_DARK_ID_KEY = 'st-dark-theme-id';
 const ST_BG_COLOR_KEY = 'bg-color-value';
+const ST_CODE_THEME_KEY = 'st-code-theme';
 
 function getDarkTheme(id) {
 	for (let i = 0; i < ST_DARK_THEMES.length; i++) {
@@ -115,6 +116,26 @@ function normalizeColor(color) {
 	return rgb;
 }
 
+function getCodeTheme() {
+	return localStorage.getItem(ST_CODE_THEME_KEY) === 'light' ? 'light' : 'dark';
+}
+
+function applyCodeTheme(theme) {
+	const next = theme === 'light' ? 'light' : 'dark';
+	document.documentElement.setAttribute('data-st-code-theme', next);
+	localStorage.setItem(ST_CODE_THEME_KEY, next);
+	syncCodeThemeActive();
+}
+
+function syncCodeThemeActive() {
+	const current = getCodeTheme();
+	const cards = document.querySelectorAll('.st-code-theme-card');
+	for (let i = 0; i < cards.length; i++) {
+		const active = cards[i].getAttribute('data-st-code') === current;
+		cards[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+	}
+}
+
 function syncSwatchActive() {
 	const swatches = document.querySelectorAll('.st-theme-swatch');
 	if (!swatches.length) {
@@ -176,6 +197,10 @@ $(document).on('mouseleave', '.st-theme-swatch', function() {
 	this.classList.remove('is-hover');
 });
 
+$(document).on('click', '.st-code-theme-card', function() {
+	applyCodeTheme(this.getAttribute('data-st-code'));
+});
+
 // 绑定修改背景色 / 暗色主题
 $(document).on('click', '.st-theme-swatch', function() {
 	const darkId = this.getAttribute('data-st-dark');
@@ -213,6 +238,7 @@ $(document).on('click', '.st-theme-swatch', function() {
 		}
 	}
 	syncSwatchActive();
+	applyCodeTheme(getCodeTheme());
 })();
 
 // 设置背景颜色（浅色模式）

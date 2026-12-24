@@ -6,11 +6,10 @@
 <template>
   <Teleport to="body">
     <div class="st-theme-drawer-root" :class="{ open, ready: drawerReady }" :aria-hidden="!open" :inert="!open">
-      <div class="st-theme-drawer-mask" @click="emit('close')"></div>
       <aside
         class="st-theme-drawer"
         role="dialog"
-        aria-modal="true"
+        aria-modal="false"
         aria-labelledby="st-theme-drawer-title"
       >
         <div class="st-theme-drawer-head">
@@ -53,6 +52,35 @@
               </button>
             </div>
           </div>
+          <div class="st-theme-section" role="group" aria-labelledby="st-theme-code-label">
+            <span id="st-theme-code-label" class="st-theme-section-label">代码主题</span>
+            <div class="st-code-theme-switch">
+              <button type="button" class="st-code-theme-card" data-st-code="dark" aria-label="深色代码主题">
+                <span class="st-code-theme-preview is-dark" aria-hidden="true">
+                  <span class="st-code-theme-gutter">1<br>2<br>3<br>4</span>
+                  <span class="st-code-theme-lines">
+                    <span class="st-code-theme-line"><i class="k">public</i> <i class="f">login</i>() {</span>
+                    <span class="st-code-theme-line is-indent"><i class="c">// token</i></span>
+                    <span class="st-code-theme-line is-indent"><i class="f">login</i>(id);</span>
+                    <span class="st-code-theme-line">}</span>
+                  </span>
+                </span>
+                <span class="st-code-theme-name">深色</span>
+              </button>
+              <button type="button" class="st-code-theme-card" data-st-code="light" aria-label="浅色代码主题">
+                <span class="st-code-theme-preview is-light" aria-hidden="true">
+                  <span class="st-code-theme-gutter">1<br>2<br>3<br>4</span>
+                  <span class="st-code-theme-lines">
+                    <span class="st-code-theme-line"><i class="k">public</i> <i class="f">login</i>() {</span>
+                    <span class="st-code-theme-line is-indent"><i class="c">// token</i></span>
+                    <span class="st-code-theme-line is-indent"><i class="f">login</i>(id);</span>
+                    <span class="st-code-theme-line">}</span>
+                  </span>
+                </span>
+                <span class="st-code-theme-name">浅色</span>
+              </button>
+            </div>
+          </div>
         </div>
       </aside>
     </div>
@@ -91,10 +119,19 @@ function onKey(e: KeyboardEvent) {
   if (e.key === 'Escape' && props.open) emit('close')
 }
 
+function onPointerDown(e: PointerEvent) {
+  if (!props.open) return
+  const target = e.target as Element | null
+  if (!target) return
+  if (target.closest('.st-theme-drawer') || target.closest('.theme-trigger')) return
+  emit('close')
+}
+
 function setDrawerOpen(open: boolean) {
   const header = document.querySelector('.doc-header') as HTMLElement | null
   if (open) {
     const gap = window.innerWidth - document.documentElement.clientWidth
+    document.documentElement.classList.add('st-theme-drawer-open')
     document.body.classList.add('st-theme-drawer-open')
     if (gap > 0) {
       document.body.style.paddingRight = gap + 'px'
@@ -103,6 +140,7 @@ function setDrawerOpen(open: boolean) {
     }
     return
   }
+  document.documentElement.classList.remove('st-theme-drawer-open')
   document.body.classList.remove('st-theme-drawer-open')
   document.body.style.paddingRight = ''
   document.documentElement.style.removeProperty('--st-scrollbar-gap')
@@ -133,12 +171,14 @@ watch(
 
 onMounted(() => {
   window.addEventListener('keydown', onKey)
+  window.addEventListener('pointerdown', onPointerDown)
   requestAnimationFrame(() => {
     drawerReady.value = true
   })
 })
 onUnmounted(() => {
   window.removeEventListener('keydown', onKey)
+  window.removeEventListener('pointerdown', onPointerDown)
   window.clearTimeout(unlockTimer)
   document.querySelector('.st-theme-drawer')?.removeEventListener('transitionend', unlockPageScroll)
   setDrawerOpen(false)

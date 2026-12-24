@@ -684,6 +684,8 @@ body[data-st-theme] .sear-box .VPNavBarSearchButton {
   padding: 0 1.3em;
   font-size: 0.8rem;
   line-height: 1.5rem;
+  /* 压过 doc.css 给行内 code 的浅灰底，否则亮色围栏上下 padding 和中间会分成两截 */
+  background-color: transparent;
 }
 
 /* 对齐旧站 .lang-url { color: #E96917 } */
@@ -717,6 +719,55 @@ body[data-st-theme] .sear-box .VPNavBarSearchButton {
   font-size: 0.8rem;
   line-height: 1.5rem;
   border-right: 1px solid #000;
+}
+
+/* 双主题默认走暗色 token；切到亮色后再用 --shiki-light */
+.st-content.vp-doc .shiki span {
+  color: var(--shiki-dark, inherit);
+}
+
+html[data-st-code-theme='light'] .st-content.vp-doc {
+  --vp-code-block-bg: #f6f8fa;
+  --vp-code-block-color: #24292f;
+  --vp-code-line-number-color: #656d76;
+  --vp-code-block-divider-color: #eee;
+  --vp-code-lang-color: #656d76;
+  --vp-code-line-highlight-color: rgba(9, 105, 218, 0.08);
+  --vp-code-copy-code-bg: #ffffff;
+  --vp-code-copy-code-hover-bg: #eef2f6;
+  --vp-code-copy-code-border-color: #d0d7de;
+  --vp-code-copy-code-hover-border-color: #afb8c1;
+  --vp-code-copy-code-active-text: #24292f;
+}
+
+html[data-st-code-theme='light'] .st-content.vp-doc .shiki span {
+  color: var(--shiki-light, inherit);
+}
+
+html[data-st-code-theme='light'] .st-content.vp-doc div[class*='language-'],
+html[data-st-code-theme='light'] .st-content.vp-doc .plugin-tabs--content div[class*='language-'],
+html[data-st-code-theme='light'] .st-content.vp-doc .vp-block {
+  background-color: #f6f8fa !important;
+  border: 1px solid #eee;
+}
+
+html[data-st-code-theme='light'] .st-content.vp-doc [class*='language-'] pre,
+html[data-st-code-theme='light'] .st-content.vp-doc [class*='language-'] pre.shiki {
+  background-color: #f6f8fa !important;
+}
+
+html[data-st-code-theme='light'] .st-content.vp-doc [class*='language-'] code {
+  color: #24292f;
+}
+
+html[data-st-code-theme='light'] .st-content.vp-doc [class*='language-'] > span.lang {
+  color: #656d76;
+}
+
+html[data-st-code-theme='light'] .st-content.vp-doc .line-numbers-wrapper {
+  background-color: #f6f8fa;
+  color: #656d76;
+  border-right-color: #eee;
 }
 
 .st-content.vp-doc .vp-code-group .tabs {

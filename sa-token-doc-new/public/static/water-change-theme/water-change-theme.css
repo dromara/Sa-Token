@@ -14,8 +14,15 @@ html.st-theme-switching * {
 	cursor: pointer !important;
 }
 
-body.st-theme-drawer-open {
-	overflow: hidden;
+/* 抽屉打开时藏滚动条，页面仍可滚；宽度差由 padding 补上，避免左右晃 */
+html.st-theme-drawer-open {
+	scrollbar-width: none;
+}
+
+html.st-theme-drawer-open::-webkit-scrollbar {
+	width: 0;
+	height: 0;
+	display: none;
 }
 
 /* 右侧目录是 fixed + 50%，滚动条消失后视口变宽，往回补半个滚动条宽 */
@@ -55,13 +62,6 @@ body.st-theme-drawer-open .main-box .sidebar-nav > ul > li > ul > li > .app-sub-
 	pointer-events: none;
 }
 
-.st-theme-drawer-mask {
-	position: fixed;
-	inset: 0;
-	z-index: 2000;
-	background: transparent;
-}
-
 .st-theme-drawer {
 	--st-pick-surface: #ffffff;
 	--st-pick-divider: #eceef2;
@@ -80,7 +80,7 @@ body.st-theme-drawer-open .main-box .sidebar-nav > ul > li > ul > li > .app-sub-
 	display: flex;
 	flex-direction: column;
 	box-sizing: border-box;
-	width: 268px;
+	width: 328px;
 	max-width: 90vw;
 	height: 100%;
 	padding: 12px;
@@ -106,11 +106,8 @@ body.st-theme-drawer-open .main-box .sidebar-nav > ul > li > ul > li > .app-sub-
 	}
 }
 
-.st-theme-drawer-root.open {
-	pointer-events: auto;
-}
-
 .st-theme-drawer-root.open .st-theme-drawer {
+	pointer-events: auto;
 	transform: translateX(0);
 }
 
@@ -151,15 +148,15 @@ body.st-theme-drawer-open .main-box .sidebar-nav > ul > li > ul > li > .app-sub-
 	display: flex;
 	flex: 1;
 	flex-direction: column;
-	gap: 11px;
+	gap: 28px;
 	overflow: auto;
-	padding-top: 16px;
+	padding: 20px 2px 2px;
 }
 
 .st-theme-section {
 	display: flex;
 	flex-direction: column;
-	gap: 5px;
+	gap: 10px;
 	min-width: 0;
 }
 
@@ -174,6 +171,103 @@ body.st-theme-drawer-open .main-box .sidebar-nav > ul > li > ul > li > .app-sub-
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
 	gap: 4px 6px;
+}
+
+.st-code-theme-switch {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	padding: 1px;
+}
+
+.st-code-theme-card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	margin: 0;
+	padding: 6px;
+	border: 1px solid var(--st-pick-border);
+	border-radius: 9px;
+	background: transparent;
+	color: var(--st-pick-ink);
+	cursor: pointer;
+}
+
+.st-code-theme-card:hover {
+	background: var(--st-pick-hover);
+}
+
+.st-code-theme-card[aria-pressed='true'] {
+	border-color: var(--st-pick-accent);
+	box-shadow: 0 0 0 1px var(--st-pick-accent);
+}
+
+.st-code-theme-preview {
+	display: grid;
+	grid-template-columns: 18px 1fr;
+	gap: 6px;
+	box-sizing: border-box;
+	min-height: 80px;
+	padding: 10px 8px 10px 0;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	overflow: hidden;
+	font-size: 11px;
+	line-height: 16px;
+	text-align: left;
+}
+
+.st-code-theme-preview.is-dark {
+	background: #191919;
+	color: #fff;
+}
+
+.st-code-theme-preview.is-light {
+	background: #f6f8fa;
+	color: #24292f;
+	border: 1px solid #d0d7de;
+}
+
+.st-code-theme-gutter {
+	color: #aaa;
+	text-align: center;
+}
+
+.st-code-theme-preview.is-light .st-code-theme-gutter {
+	color: #656d76;
+}
+
+.st-code-theme-lines {
+	min-width: 0;
+}
+
+.st-code-theme-line {
+	display: block;
+	white-space: nowrap;
+}
+
+.st-code-theme-line.is-indent {
+	padding-left: 1em;
+}
+
+.st-code-theme-preview i {
+	font-style: normal;
+}
+
+.st-code-theme-preview.is-dark .k { color: #db2d20; }
+.st-code-theme-preview.is-dark .f { color: #e96900; }
+.st-code-theme-preview.is-dark .c { color: #8e908c; }
+
+.st-code-theme-preview.is-light .k { color: #d1242f; }
+.st-code-theme-preview.is-light .f { color: #c2410c; }
+.st-code-theme-preview.is-light .c { color: #6a737d; }
+
+.st-code-theme-name {
+	font-size: 12px;
+	line-height: 18px;
+	text-align: center;
 }
 
 .st-theme-swatch {
@@ -263,7 +357,8 @@ body.st-theme-drawer-open .main-box .sidebar-nav > ul > li > ul > li > .app-sub-
 }
 
 .st-theme-swatch:focus-visible,
-.st-theme-drawer-close:focus-visible {
+.st-theme-drawer-close:focus-visible,
+.st-code-theme-card:focus-visible {
 	outline: 2px solid var(--st-pick-accent);
 	outline-offset: 2px;
 }
@@ -679,6 +774,18 @@ body[data-st-theme] .docsify-tabs__tab {
 
 body[data-st-theme] .docsify-tabs__tab--active {
 	color: var(--st-fg) !important;
+}
+
+body[data-st-theme] .plugin-tabs {
+	border-color: var(--st-border);
+}
+
+body[data-st-theme] .plugin-tabs--tab {
+	color: var(--st-fg-muted);
+}
+
+body[data-st-theme] .plugin-tabs--tab[aria-selected='true'] {
+	color: var(--st-fg);
 }
 
 body[data-st-theme] #main .doc-inline-ad__card {
