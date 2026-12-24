@@ -21,6 +21,8 @@ http://{host}:{port}/oauth2/authorize
 	&redirect_uri={redirect_uri}
 	&scope={scope}
 	&state={state}
+	&code_challenge={code_challenge}
+	&code_challenge_method={code_challenge_method}
 ```
 
 参数详解：
@@ -32,6 +34,8 @@ http://{host}:{port}/oauth2/authorize
 | redirect_uri	| 是		| 用户确认授权后，重定向的 url 地址							|
 | scope			| 否		| 具体请求的权限，多个用逗号(或空格)隔开						|
 | state			| 否		| 随机值，此参数会在重定向时追加到url末尾，不填不追加，如果填写则每次填写的值不可以重复	|
+| code_challenge	| 否		| PKCE 校验值（RFC 7636），公开客户端建议携带					|
+| code_challenge_method | 否	| PKCE 挑战方式，支持 `plain` 和 `S256`，不填默认为 `plain`			|
 
 注意点：
 1. 如果用户在 `OAuth-Server` 端尚未登录：会被转发到登录视图，你可以参照文档或官方示例自定义登录页面。
@@ -138,6 +142,7 @@ http://{host}:{port}/oauth2/token
 	&client_id={client_id}
 	&client_secret={client_secret}
 	&code={code}
+	&code_verifier={code_verifier}
 ```
 
 参数详解：
@@ -148,11 +153,14 @@ http://{host}:{port}/oauth2/token
 | client_id		| 是		| 应用 id												|
 | client_secret	| 是		| 应用秘钥												|
 | code			| 是		| 步骤 1.1 中获取到的授权码								|
+| code_verifier	| 否		| PKCE 校验值（RFC 7636）；授权码签发时携带了 `code_challenge` 则必填	|
 
 也可以通过 `Basic Authorization` 方式提交 `client` 信息，格式为在请求 `header` 头添加 `Authorization` 参数：
 ``` js
 header['Authorization'] = base64(`${client_id}:${client_secret}`);
 ```
+
+使用 PKCE 时，`code_verifier` 必须与授权码签发阶段的 `code_challenge` 匹配；签发阶段未携带 `code_challenge` 的旧流程不受影响。
 
 接口返回示例：
 

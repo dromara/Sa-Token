@@ -147,6 +147,10 @@ public class SaOAuth2DataResolverDefaultImpl implements SaOAuth2DataResolver {
         ra.redirectUri = req.getParamNotNull(Param.redirect_uri);
         ra.state = req.getParam(Param.state);
         ra.nonce = req.getParam(Param.nonce);
+        ra.codeChallenge = SaFoxUtil.isEmpty(req.getParam(Param.code_challenge)) ?
+                null : req.getParam(Param.code_challenge).trim();
+        ra.codeChallengeMethod = SaFoxUtil.isEmpty(req.getParam(Param.code_challenge_method)) ?
+                null : req.getParam(Param.code_challenge_method).trim();
         ra.scopes = SaOAuth2Manager.getDataConverter().convertScopeStringToList(req.getParam(Param.scope));
         ra.loginId = loginId;
         return ra;
