@@ -576,7 +576,7 @@ public class SaFoxUtil {
 		if(isEmpty(str)) {
 			return false;
 		}
-		String lower = str.toLowerCase();
+		String lower = str.toLowerCase(Locale.ROOT);
 		if( ! (lower.startsWith("http://") || lower.startsWith("https://")
 				|| lower.startsWith("ftp://") || lower.startsWith("file://")) ) {
 			return false;
@@ -587,7 +587,7 @@ public class SaFoxUtil {
 			if(scheme == null) {
 				return false;
 			}
-			switch (scheme.toLowerCase()) {
+			switch (scheme.toLowerCase(Locale.ROOT)) {
 				case "http":
 				case "https":
 				case "ftp":
