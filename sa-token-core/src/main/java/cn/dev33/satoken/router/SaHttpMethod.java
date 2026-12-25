@@ -15,6 +15,7 @@
  */
 package cn.dev33.satoken.router;
 
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -55,7 +56,7 @@ public enum SaHttpMethod {
 		if(method == null) {
 			throw new SaTokenException("Method 不可以是 null").setCode(SaErrorCode.CODE_10321);
 		}
-		SaHttpMethod reqMethod = map.get(method.toUpperCase());
+		SaHttpMethod reqMethod = map.get(method.toUpperCase(Locale.ROOT));
 		if(reqMethod == null) {
 			throw new SaTokenException("无效Method：" + method).setCode(SaErrorCode.CODE_10321);
 		}
