@@ -427,27 +427,34 @@ public class SaFoxUtil {
 		if(url == null) {
 			url = "";
 		}
+		// 查询参数必须拼在 #fragment 之前，否则参数会落入 fragment，服务端收不到
+		String fragment = "";
+		int fragmentIndex = url.indexOf('#');
+		if(fragmentIndex != -1) {
+			fragment = url.substring(fragmentIndex);
+			url = url.substring(0, fragmentIndex);
+		}
 		int index = url.lastIndexOf('?');
 		// ? 不存在
 		if(index == -1) {
-			return url + '?' + paramStr;
+			return url + '?' + paramStr + fragment;
 		}
 		// ? 是最后一位
 		if(index == url.length() - 1) {
-			return url + paramStr;
+			return url + paramStr + fragment;
 		}
 		// ? 是其中一位
 		if(index < url.length() - 1) {
 			String separatorChar = "&";
 			// 如果最后一位是 不是&, 且 paramStr 第一位不是 &, 就赠送一个 &
 			if(url.lastIndexOf(separatorChar) != url.length() - 1 && paramStr.indexOf(separatorChar) != 0) {
-				return url + separatorChar + paramStr;
+				return url + separatorChar + paramStr + fragment;
 			} else {
-				return url + paramStr;
+				return url + paramStr + fragment;
 			}
 		}
 		// 正常情况下, 代码不可能执行到此
-		return url;
+		return url + fragment;
 	}
 
 	/**

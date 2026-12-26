@@ -237,6 +237,13 @@ public class SaFoxUtilTest {
     	Assertions.assertEquals(SaFoxUtil.joinParam("https://sa-token.com", null, 1), "https://sa-token.com");
     	// value为null时，会拼接出一个null字符串 
     	Assertions.assertEquals(SaFoxUtil.joinParam("https://sa-token.com", "id", null), "https://sa-token.com?id=null");
+		// url 带 #fragment 时，查询参数应拼在 fragment 之前
+		Assertions.assertEquals(SaFoxUtil.joinParam("https://sa-token.com/callback#section", "id=1"), "https://sa-token.com/callback?id=1#section");
+		Assertions.assertEquals(SaFoxUtil.joinParam("https://sa-token.com/callback?name=zhang#section", "id=1"), "https://sa-token.com/callback?name=zhang&id=1#section");
+		Assertions.assertEquals(SaFoxUtil.joinParam("https://sa-token.com/callback?name=zhang&#section", "id=1"), "https://sa-token.com/callback?name=zhang&id=1#section");
+		Assertions.assertEquals(SaFoxUtil.joinParam("https://sa-token.com/callback?#section", "id=1"), "https://sa-token.com/callback?id=1#section");
+		Assertions.assertEquals(SaFoxUtil.joinParam("https://sa-token.com/callback#frag?x=1", "id=1"), "https://sa-token.com/callback?id=1#frag?x=1");
+		Assertions.assertEquals(SaFoxUtil.joinParam("https://sa-token.com/callback#", "id", 1), "https://sa-token.com/callback?id=1#");
     }
 	/** joinSharpParam 应正确拼接 URL 哈希片段参数 */
     @Test
