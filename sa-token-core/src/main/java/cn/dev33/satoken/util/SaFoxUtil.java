@@ -240,20 +240,21 @@ public class SaFoxUtil {
 	 * @return 符合条件的新数据集合
 	 */
 	public static List<String> searchList(List<String> list, int start, int size, boolean sortType) {
-		// 如果是反序的话
+		// 如果是反序的话，先拷贝一份再反转，避免修改调用方传入的列表（也兼容不可变列表）
 		if( ! sortType) {
+			list = new ArrayList<>(list);
 			Collections.reverse(list);
 		}
 		// start 至少为0
 		if (start < 0) {
 			start = 0;
 		}
-		// size为-1时，代表一直取到末尾，否则取到 start + size
+		// size为-1时，代表一直取到末尾，否则取到 start + size（用 long 计算防止溢出）
 		int end;
 		if(size == -1) {
 			end = list.size();
 		} else {
-			end = start + size;
+			end = (int) Math.min((long) start + size, list.size());
 		}
 		// 取出的数据放到新集合中
 		List<String> list2 = new ArrayList<>();

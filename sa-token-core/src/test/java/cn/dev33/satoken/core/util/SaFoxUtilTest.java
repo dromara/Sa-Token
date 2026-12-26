@@ -22,6 +22,7 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -475,6 +476,19 @@ public class SaFoxUtilTest {
 				SaFoxUtil.searchList(values, "x", "", 0, 10, true));
 		Assertions.assertEquals(Arrays.asList(), SaFoxUtil.searchList(values, 0, 0, true));
 		Assertions.assertEquals(Arrays.asList(), SaFoxUtil.searchList(values, 3, 2, true));
+	}
+
+	/** searchList 反序时不应修改入参列表，且应支持不可变列表 */
+	@Test
+	void searchList_reverseDoesNotMutateInput() {
+		List<String> data = new ArrayList<>(Arrays.asList("a", "b", "c"));
+		Assertions.assertEquals(Arrays.asList("c", "b", "a"),
+				SaFoxUtil.searchList(data, 0, -1, false));
+		Assertions.assertEquals(Arrays.asList("a", "b", "c"), data);
+		Assertions.assertEquals(Arrays.asList("c", "b"),
+				SaFoxUtil.searchList(Collections.unmodifiableList(data), 0, 2, false));
+		Assertions.assertEquals(Arrays.asList("b", "c"),
+				SaFoxUtil.searchList(data, 1, Integer.MAX_VALUE, true));
 	}
 
 	/** vagueMatch 应支持前导通配符 * 匹配 */
