@@ -90,7 +90,21 @@ public class SaFoxUtil {
 	 * @return /
 	 */
 	public static int getRandomNumber(int min, int max) {
-		return SECURE_RANDOM.nextInt(max - min + 1) + min;
+		if (min > max) {
+			throw new IllegalArgumentException("min must not be greater than max: min=" + min + ", max=" + max);
+		}
+		// 区间长度用 long 计算，避免 max - min + 1 在大区间时 int 溢出为负数或 0
+		long range = (long) max - min + 1;
+		if (range <= Integer.MAX_VALUE) {
+			return SECURE_RANDOM.nextInt((int) range) + min;
+		}
+		// 区间超过 int 可表示的 bound 时，用无符号 32 位随机数做拒绝采样，保证均匀分布
+		long limit = (1L << 32) / range * range;
+		long value;
+		do {
+			value = SECURE_RANDOM.nextInt() & 0xFFFFFFFFL;
+		} while (value >= limit);
+		return (int) (min + value % range);
 	}
 
 	/**

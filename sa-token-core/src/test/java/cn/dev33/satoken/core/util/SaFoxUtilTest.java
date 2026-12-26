@@ -419,6 +419,14 @@ public class SaFoxUtilTest {
 	void getRandomNumber() {
 		int value = SaFoxUtil.getRandomNumber(1, 3);
 		Assertions.assertTrue(value >= 1 && value <= 3);
+		// 大区间时 max - min + 1 会 int 溢出，不应抛 bound must be positive
+		for (int i = 0; i < 100; i++) {
+			Assertions.assertTrue(SaFoxUtil.getRandomNumber(0, Integer.MAX_VALUE) >= 0);
+			Assertions.assertTrue(SaFoxUtil.getRandomNumber(Integer.MIN_VALUE, 0) <= 0);
+			SaFoxUtil.getRandomNumber(Integer.MIN_VALUE, Integer.MAX_VALUE);
+		}
+		Assertions.assertEquals(5, SaFoxUtil.getRandomNumber(5, 5));
+		Assertions.assertThrows(IllegalArgumentException.class, () -> SaFoxUtil.getRandomNumber(5, 3));
 	}
 
 	/** isEmptyArray / isEmptyList 及已废弃的 isEmpty 应正确判断空集合 */
