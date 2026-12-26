@@ -268,11 +268,29 @@ public class SaFoxUtilTest {
     	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("https://sa-sso-server.com/sso/auth", null), "https://sa-sso-server.com/sso/auth");
     	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl(null, "https://sa-sso-server.com/sso/auth"), "https://sa-sso-server.com/sso/auth");
     	
-    	// 正常情况，拼接
+    	// 正常情况，拼接（恰好一个斜杠：两边都有去一、两边都没有补一、一边有一边没有保持）
     	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("https://sa-sso-server.com", "/sso/auth"), "https://sa-sso-server.com/sso/auth");
-    	
-    	// url2以http开头时，直接返回url2 
+    	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("https://sa-sso-server.com/", "sso/auth"), "https://sa-sso-server.com/sso/auth");
+    	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("https://sa-sso-server.com/", "/sso/auth"), "https://sa-sso-server.com/sso/auth");
+    	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("https://sa-sso-server.com", "sso/auth"), "https://sa-sso-server.com/sso/auth");
+
+    	// url2为完整地址（http:// 或 https://，大小写不敏感）时，直接返回url2
     	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("https://sa-sso-server2.com", "https://sa-sso-server.com/sso/auth2"), "https://sa-sso-server.com/sso/auth2");
+    	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("https://sa-sso-server2.com", "http://sa-sso-server.com/sso/auth2"), "http://sa-sso-server.com/sso/auth2");
+    	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("https://sa-sso-server2.com", "HTTP://sa-sso-server.com/sso/auth2"), "HTTP://sa-sso-server.com/sso/auth2");
+	
+    	// url2只是以http开头的相对路径时，按普通路径拼接
+    	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("https://sa-sso-server.com", "httpxyz"), "https://sa-sso-server.com/httpxyz");
+    	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("https://sa-sso-server.com/", "httpxyz"), "https://sa-sso-server.com/httpxyz");
+	
+    	// 空字符串时，直接返回另一个，不产生多余斜杠
+    	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("", "/sso/auth"), "/sso/auth");
+    	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("", "sso/auth"), "sso/auth");
+    	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("https://sa-sso-server.com", ""), "https://sa-sso-server.com");
+    	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("https://sa-sso-server.com/", ""), "https://sa-sso-server.com/");
+    	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("", ""), "");
+    	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl("", null), "");
+    	Assertions.assertEquals(SaFoxUtil.spliceTwoUrl(null, ""), "");
     }
     
 	/** arrayJoin 应用逗号连接数组元素，空数组与 null 返回空串 */

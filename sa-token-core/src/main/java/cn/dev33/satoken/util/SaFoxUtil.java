@@ -533,13 +533,28 @@ public class SaFoxUtil {
 		if(url2 == null) {
 			return url1;
 		}
+		if(url1.isEmpty()) {
+			return url2;
+		}
+		if(url2.isEmpty()) {
+			return url1;
+		}
 
-		// q2、如果 url2 以 http 开头，将其视为一个完整地址
-		if(url2.startsWith("http")) {
+		// q2、如果 url2 以 http:// 或 https:// 开头（大小写不敏感，与 isUrl 一致），将其视为一个完整地址
+		String url2Lower = url2.toLowerCase();
+		if(url2Lower.startsWith("http://") || url2Lower.startsWith("https://")) {
 			return url2;
 		}
 
-		// q3、将两个地址拼接在一起
+		// q3、将两个地址拼接在一起，保证中间恰好一个斜杠：两边都有则去掉一个，两边都没有则补上一个
+		boolean url1EndsWithSlash = url1.endsWith("/");
+		boolean url2StartsWithSlash = url2.startsWith("/");
+		if(url1EndsWithSlash && url2StartsWithSlash) {
+			return url1 + url2.substring(1);
+		}
+		if(!url1EndsWithSlash && !url2StartsWithSlash) {
+			return url1 + "/" + url2;
+		}
 		return url1 + url2;
 	}
 
