@@ -31,6 +31,17 @@ description: "Sa-Token 登录认证：调用 StpUtil.login(id) 签发 Token 并�
 StpUtil.login(Object userId);	 
 ```
 
+::: tip loginId（userId）的取值要求
+`StpUtil.login(id)` 的方法签名虽然是 `Object`，但传入的账号 id 必须是简单类型（`String` | `long` | `int`），并且不能违反下面几条，否则会在登录时直接抛出 `SaTokenException`：
+
+- **不能为空**：不能传入 `null` 或空字符串（错误码 `11002`）。
+- **不能是未登录场景标记值**：`-1` ~ `-7` 这几个值被 `NotLoginException` 用作未登录场景常量（详见 [未登录场景值](/fun/not-login-scene)），不能作为账号 id。
+- **不能包含冒号 `:`**：`v1.46.0` 起默认禁止（`allowLoginIdColon=false`，错误码 `11018`），提示为 `loginId 不能包含冒号（:）`。因为 Sa-Token 的持久化 key 使用 `:` 分段（如 `satoken:login:session:{loginId}`），含冒号会破坏 key 结构。存量项目账号 id 若形如 `dept:1001`，可在配置中开启 `allowLoginIdColon=true`（见 [配置项](/use/config)），更推荐换用其他分隔符或纯数字 / 字符串 id。
+- **不要传复杂类型**：`User`、`Admin` 等复杂类型只会在日志里打印一条警告，框架不会识别对象内容，请传入账号的唯一标识。
+
+例如，在默认配置下执行 `StpUtil.login("dept:1001")` 会抛出 `SaTokenException`，提示 `loginId 不能包含冒号（:）`。
+:::
+
 只此一句代码，便可以使会话登录成功。实际上，Sa-Token 在背后做了大量的工作，包括但不限于：
  
 1. 检查此账号是否之前已有登录；
